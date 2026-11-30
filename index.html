@@ -103,7 +103,7 @@
 <div class="loops one"><figure><video class="loop" muted loop playsinline preload="none" poster="polygraph-06-heatmap.jpg" width="1280" height="720"><source src="polygraph-06-heatmap.mp4" type="video/mp4"></video><figcaption>Heatmap. Every object coloured by what it costs. Nothing in the file changes.</figcaption></figure></div>
 </section><section id="engine-counts"><h2><span class="no" aria-hidden="true">04</span>Engine counts</h2>
 
-<p>Blender stores one vertex for each corner position. A game engine needs one for every different normal, UV and colour that meets at a corner, so it splits vertices along UV seams, sharp edges and flat-shaded faces. The default cube is 8 vertices in Blender and 24 in any engine.</p>
+<p>Blender stores one vertex for each corner position. A game engine needs one for every different normal, UV and colour that meets at a corner, so it splits vertices along UV seams, sharp edges and flat-shaded faces. The default cube is 8 vertices in Blender and 24 in any engine. <a href="vertex-count/">Why Blender says 8 and Unity says 24</a> goes through every cause.</p>
 <p>Polygraph counts the way each target imports:</p>
 <dl class="panels">
 <dt>glTF</dt><dd>Vertices as Blender's own glTF exporter writes them.</dd>
@@ -116,7 +116,7 @@
 <div class="loops"><figure><video class="loop" muted loop playsinline preload="none" poster="thumbs/polygraph-01-engine-vertex-count.jpg" width="1280" height="720"><source src="polygraph-01-engine-vertex-count.mp4" type="video/mp4"></video><figcaption>The count your engine sees. Blender says 8. glTF loads 24, and Polygraph says why.</figcaption></figure><figure><video class="loop" muted loop playsinline preload="none" poster="thumbs/polygraph-02-engine-targets.jpg" width="1280" height="720"><source src="polygraph-02-engine-targets.mp4" type="video/mp4"></video><figcaption>Unity, Unreal or glTF. Pick the engine. Every count follows its import rules.</figcaption></figure></div>
 </section><section id="budgets"><h2><span class="no" aria-hidden="true">05</span>Budgets</h2>
 
-<p>A budget is a small JSON file of limits. Some limits apply to the whole scene, some to each object, and some to objects whose names match a pattern, such as <code>*_hair</code>. Polygraph ships 32. 26 cite the page their limits come from, and the note under each one says when a figure is a community rule or a starting point. The other six are starting points to copy and set to your own project's numbers. Free includes the five marked below.</p>
+<p>A budget is a small JSON file of limits. Some limits apply to the whole scene, some to each object, and some to objects whose names match a pattern, such as <code>*_hair</code>. Polygraph ships 32. 26 cite the page their limits come from, and the note under each one says when a figure is a community rule or a starting point. The other six are starting points to copy and set to your own project's numbers. Free includes the five marked below. <a href="budgets/">Polycount budgets by platform</a> has them grouped by platform.</p>
 <div class="tablewrap" tabindex="0" role="region" aria-label="Budgets: table"><table class="budgets">
 <thead><tr><th scope="col">Budget</th><th scope="col">Limits</th><th scope="col">Source</th></tr></thead>
 <tbody>

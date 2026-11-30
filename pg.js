@@ -86,7 +86,7 @@
   }
 
   /* ---------- budgets: find one by name, or show only the ones in Free ---------- */
-  var table = doc.querySelector('table.budgets');
+  var table = doc.querySelector('section#budgets table.budgets');
   if (table) {
     var rows = all('tbody tr', table), wrap = table.closest('.tablewrap') || table;
     var bar = make('div', 'finder'), l1 = make('label', '', 'Find a budget '), q = make('input'), l2 = make('label'), free = make('input'), out = make('output');
