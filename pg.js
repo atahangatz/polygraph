@@ -12,7 +12,7 @@
      Superhive publishes by itself at 9am Central and its buttons wait ten more minutes. Blender Extensions goes
      live when its review passes: set EXTENSIONS_LIVE to true once https://extensions.blender.org/add-ons/polygraph/
      opens for everyone. After launch a store that isn't open yet loses its button; the Gumroad one beside it stays. */
-  var LAUNCH = Date.UTC(2026, 11, 8, 15), SUPERHIVE_OPENS = LAUNCH + 10 * 60 * 1000, EXTENSIONS_LIVE = false;
+  var LAUNCH = Date.UTC(2026, 11, 8, 15), SUPERHIVE_OPENS = LAUNCH + 10 * 60 * 1000, EXTENSIONS_LIVE = true;
   var now = Date.now(), launched = now >= LAUNCH;
   all('a[href*="gumroad.com/l/"], a[href*="superhivemarket.com/products/"], a[href*="extensions.blender.org/add-ons/"]').forEach(function (a) {
     var h = a.href;
