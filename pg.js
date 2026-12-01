@@ -8,7 +8,7 @@
 
   /* ---------- launch: Tuesday, December 8, 2026 at 18:00 Istanbul time (15:00 UTC) ----------
      The same moment and rules as /assets/js/launch.js on the main site, so change both together.
-     Before launch a store link leads to the email sign-up under "Polygraph comes out on December 8" on the home page.
+     Before launch a store link leads to the email sign-up under "Polygraph Pro comes out on December 8" on the home page.
      Superhive publishes by itself at 9am Central and its buttons wait ten more minutes. Blender Extensions goes
      live when its review passes: set EXTENSIONS_LIVE to true once https://extensions.blender.org/add-ons/polygraph/
      opens for everyone. After launch a store that isn't open yet loses its button; the Gumroad one beside it stays. */
@@ -16,7 +16,7 @@
   var now = Date.now(), launched = now >= LAUNCH;
   all('a[href*="gumroad.com/l/"], a[href*="superhivemarket.com/products/"], a[href*="extensions.blender.org/add-ons/"]').forEach(function (a) {
     var h = a.href;
-    var open = h.indexOf('extensions.blender.org') > -1 ? launched && EXTENSIONS_LIVE : h.indexOf('superhivemarket.com') > -1 ? now >= SUPERHIVE_OPENS : launched;
+    var open = h.indexOf('extensions.blender.org') > -1 ? EXTENSIONS_LIVE : h.indexOf('superhivemarket.com') > -1 ? now >= SUPERHIVE_OPENS : launched;
     if (open) return;
     if (launched) { a.style.display = 'none'; return; }
     a.setAttribute('href', '/#news');
