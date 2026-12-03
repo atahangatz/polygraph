@@ -45,7 +45,7 @@
 <h1>Why Blender says 8 and Unity says 24</h1>
 <p class="lede">Add the default cube and Blender's statistics say 8 vertices. Import it into Unity, Unreal, Godot or any glTF viewer and it has 24. Nothing went wrong on the way. The two count different things.</p>
 <div class="meta"><span>Updated <b>November 30, 2026</b></span><span>Unity, Unreal, Godot and glTF</span><span>About 6 minutes</span></div>
-<div class="kit"><a class="btn" href="https://waddlebyduck.gumroad.com/l/polygraph-free">Get Polygraph Free</a><span class="note"><a href="../">Polygraph for Blender</a>, our add-on, shows inside Blender the vertex count that Unity, Unreal or glTF will get. Every edition does, Free included.</span></div>
+<div class="kit"><a class="btn" href="https://waddlebyduck.gumroad.com/l/polygraph-free">Get Polygraph Free</a><span class="note"><a href="../">Polygraph</a>, our Blender add-on, shows inside Blender the vertex count that Unity, Unreal or glTF will get. Every edition does, Free included.</span></div>
 <svg class="trace" viewBox="0 0 520 40" aria-hidden="true" preserveAspectRatio="none">
 <line x1="0" y1="17" x2="520" y2="17" stroke="var(--near)" stroke-width="1.5" stroke-dasharray="6 5"/>
 <polyline fill="none" stroke="var(--pen)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
@@ -69,7 +69,7 @@
 
 <p>Each corner of the cube touches three faces. The faces are flat and point three different ways, so the corner needs three normals, and the engine stores it three times. Eight corners, three vertices each: 24.</p>
 <figure><img src="../press/thumbs/polygraph-02-why-counts-differ.jpg" alt="Diagram: a cube with 8 vertices in Blender, and the same cube in an engine with its faces pulled apart, 4 vertices on each of the 6 faces" width="1200" height="600" loading="lazy" decoding="async"><figcaption>One position, three faces, three vertices. UV seams split vertices the same way.</figcaption></figure>
-<p>The UV map would split it too. The default cube unfolds into a cross, and most of its corners land in more than one place on it. Shade the cube smooth so the normals agree, and the UV map alone still takes it from 8 to 14. On the flat cube the two causes overlap, which is why Polygraph for Blender, our add-on, breaks it down as 10 from hard edges and 6 from the UV map.</p>
+<p>The UV map would split it too. The default cube unfolds into a cross, and most of its corners land in more than one place on it. Shade the cube smooth so the normals agree, and the UV map alone still takes it from 8 to 14. On the flat cube the two causes overlap, which is why Polygraph, our Blender add-on, breaks it down as 10 from hard edges and 6 from the UV map.</p>
 
 </section><section id="causes"><h2><span class="no" aria-hidden="true">03</span>What splits a vertex</h2>
 
@@ -119,7 +119,7 @@
 <figure><img src="../press/thumbs/polygraph-cube-8-vs-24.jpg" alt="Blender with the default cube. The statistics overlay says 8 vertices and 12 triangles. The Polygraph panel says 24 vertices in glTF: hard edges add 10 and the UV map adds 6." width="1200" height="675" loading="lazy" decoding="async"><figcaption>Blender's statistics say 8. Polygraph says glTF gets 24: <b>10 from hard edges, 6 from the UV map</b>.</figcaption></figure>
 <p>Without an add-on, export the model, import it into the engine and read the count there: Unity shows it in the mesh's preview in the Inspector, and Unreal in the Static Mesh Editor.</p>
 <p><a href="../#engine-counts">Engine counts</a> in the guide explains how Polygraph matches each importer, and <a href="../#editions">Editions</a> has the downloads.</p>
-<div class="where"><a class="btn" href="https://waddlebyduck.gumroad.com/l/polygraph-free">Get Polygraph Free</a><a class="btn" href="https://waddlebyduck.gumroad.com/l/polygraph">Get Polygraph Pro</a><a class="btn" href="../">Polygraph for Blender</a></div>
+<div class="where"><a class="btn" href="https://waddlebyduck.gumroad.com/l/polygraph-free">Get Polygraph Free</a><a class="btn" href="https://waddlebyduck.gumroad.com/l/polygraph">Get Polygraph Pro</a><a class="btn" href="../">About Polygraph</a></div>
 
 </section>
 </main>
