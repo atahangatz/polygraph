@@ -201,8 +201,10 @@ table.facts th { width: 11rem; font: 600 12.5px/1.6 var(--mono); letter-spacing:
 
 /* press kit */
 .copy-label { margin: 26px 0 10px; font: 600 12.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); }
-blockquote.copy { position: relative; margin: 0 0 12px; padding: 22px 24px; background: var(--sunk); border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--blue); font-size: 19px; line-height: 1.55; }
-blockquote.copy p { margin: 0; }
+blockquote.copy, blockquote.said { position: relative; margin: 0 0 12px; padding: 22px 24px; background: var(--sunk); border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--blue); font-size: 19px; line-height: 1.55; }
+blockquote.copy p, blockquote.said p { margin: 0; }
+blockquote.said { margin-bottom: 20px; }
+blockquote.said p + p { margin-top: 8px; font-size: 15.5px; color: var(--ink-2); }
 .copy-btn { margin-top: 16px; min-height: 40px; padding: 0 14px; font: 600 12.5px/1 var(--mono); letter-spacing: .08em; background: none; color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
 .copy-btn:hover { background: var(--yellow); color: var(--water); border-color: var(--yellow); }
 ul.short, ul.not { list-style: none; padding: 0; }
@@ -268,7 +270,7 @@ footer p { margin: 0; max-width: 46rem; }
   body { background: #fff; color: #000; font-size: 11pt; }
   .vbar, .vbars, .index, .skip, video, .loop-btn, .finder, .copy-btn, .news { display: none !important; }
   .wrap { display: block; padding: 0; }
-  .masthead, footer, .tablewrap, pre, .aside, .ed, blockquote.copy, table.facts, thead th { background: none !important; color: #000 !important; box-shadow: none !important; }
+  .masthead, footer, .tablewrap, pre, .aside, .ed, blockquote.copy, blockquote.said, table.facts, thead th { background: none !important; color: #000 !important; box-shadow: none !important; }
   h2, h2 .no, .ed h3, .masthead h1, a, .muted, .bnote, figcaption, .lim, .eyebrow, dl.panels dt, .meta, .meta b, thead th, td.no, td.note, td.fault, .checked { color: #000 !important; text-shadow: none !important; }
   section { break-inside: auto; border-color: #000; }
 }
