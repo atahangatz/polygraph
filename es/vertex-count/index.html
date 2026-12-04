@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Por qué Blender cuenta 8 vértices y Unity 24</title>
+<meta name="description" content="En el cubo por defecto, Blender cuenta 8 vértices y Unity, Unreal, Godot y glTF cuentan 24. Por qué sube el número de vértices al importar, qué divide un vértice y cómo mantener la cifra baja.">
+<link rel="canonical" href="https://duckinitiative.com/polygraph/es/vertex-count/">
+<link rel="alternate" hreflang="en" href="https://duckinitiative.com/polygraph/vertex-count/">
+<link rel="alternate" hreflang="de" href="https://duckinitiative.com/polygraph/de/vertex-count/">
+<link rel="alternate" hreflang="es" href="https://duckinitiative.com/polygraph/es/vertex-count/">
+<link rel="alternate" hreflang="fr" href="https://duckinitiative.com/polygraph/fr/vertex-count/">
+<link rel="alternate" hreflang="pt-BR" href="https://duckinitiative.com/polygraph/pt-BR/vertex-count/">
+<link rel="alternate" hreflang="ja" href="https://duckinitiative.com/polygraph/ja/vertex-count/">
+<link rel="alternate" hreflang="it" href="https://duckinitiative.com/polygraph/it/vertex-count/">
+<link rel="alternate" hreflang="nl" href="https://duckinitiative.com/polygraph/nl/vertex-count/">
+<link rel="alternate" hreflang="pl" href="https://duckinitiative.com/polygraph/pl/vertex-count/">
+<link rel="alternate" hreflang="cs" href="https://duckinitiative.com/polygraph/cs/vertex-count/">
+<link rel="alternate" hreflang="tr" href="https://duckinitiative.com/polygraph/tr/vertex-count/">
+<link rel="alternate" hreflang="ru" href="https://duckinitiative.com/polygraph/ru/vertex-count/">
+<link rel="alternate" hreflang="uk" href="https://duckinitiative.com/polygraph/uk/vertex-count/">
+<link rel="alternate" hreflang="ko" href="https://duckinitiative.com/polygraph/ko/vertex-count/">
+<link rel="alternate" hreflang="zh-Hans" href="https://duckinitiative.com/polygraph/zh-Hans/vertex-count/">
+<link rel="alternate" hreflang="zh-Hant" href="https://duckinitiative.com/polygraph/zh-Hant/vertex-count/">
+<link rel="alternate" hreflang="id" href="https://duckinitiative.com/polygraph/id/vertex-count/">
+<link rel="alternate" hreflang="vi" href="https://duckinitiative.com/polygraph/vi/vertex-count/">
+<link rel="alternate" hreflang="x-default" href="https://duckinitiative.com/polygraph/vertex-count/">
+<link rel="icon" href="/polygraph/favicon.ico" sizes="32x32">
+<link rel="icon" href="/polygraph/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/polygraph/apple-touch-icon.png">
+<link rel="manifest" href="/polygraph/site.webmanifest">
+<meta name="theme-color" content="#241A40">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Polygraph">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Blender dice 8, Unity dice 24. ¿Por qué?">
+<meta property="og:description" content="En el cubo por defecto, Blender cuenta 8 vértices y Unity, Unreal, Godot y glTF cuentan 24. Por qué sube el número de vértices al importar, qué divide un vértice y cómo mantener la cifra baja.">
+<meta property="og:url" content="https://duckinitiative.com/polygraph/es/vertex-count/">
+<meta property="og:image" content="https://duckinitiative.com/polygraph/press/thumbs/polygraph-02-why-counts-differ.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="Un cubo: 8 vértices en Blender y 24 en Unity, Unreal y glTF">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark">
+<link rel="preload" href="/polygraph/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/polygraph/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/polygraph/fonts/plex-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/polygraph/pg.css">
+<style>.meta details.langs{position:relative;border:2px solid var(--edge);background:rgba(10,5,46,.7)}.langs summary{display:flex;align-items:center;gap:8px;padding:8px 12px;cursor:pointer;list-style:none;color:var(--yellow);font-weight:600}.langs summary::-webkit-details-marker{display:none}.langs summary::after{content:"";width:7px;height:7px;margin:0 2px 0 4px;border:solid var(--cyan);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}.langs[open] summary::after{transform:translateY(2px) rotate(-135deg)}.langs summary:hover,.langs summary:focus-visible{background:var(--raise)}.langs svg{width:16px;height:16px;flex:none;color:var(--cyan)}.langs ul{position:absolute;z-index:40;left:-2px;top:100%;margin:2px 0 0;padding:6px;list-style:none;display:grid;grid-template-columns:repeat(2,max-content);background:var(--deck);border:2px solid var(--edge);box-shadow:0 12px 30px rgba(0,0,0,.55)}.langs li{margin:0}.langs li a,.langs li b{display:block;padding:8px 12px;font:500 15px/1.3 var(--sans);white-space:nowrap}.langs li a{color:var(--ink);text-decoration:none}.langs li a:hover,.langs li a:focus-visible{background:var(--raise);color:var(--yellow)}.langs li b{color:var(--yellow);font-weight:600}@media (max-width:600px){.meta details.langs{flex-basis:100%}.langs ul{position:static;margin:0;padding:0 4px 6px;border:0;box-shadow:none;background:none;grid-template-columns:repeat(2,minmax(0,1fr))}.langs li a,.langs li b{white-space:normal}}@media print{.meta details.langs{display:none}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://duckinitiative.com/polygraph/es/vertex-count/#page","url":"https://duckinitiative.com/polygraph/es/vertex-count/","name":"Blender dice 8, Unity dice 24. ¿Por qué?","description":"En el cubo por defecto, Blender cuenta 8 vértices y Unity, Unreal, Godot y glTF cuentan 24. Por qué sube el número de vértices al importar, qué divide un vértice y cómo mantener la cifra baja.","isPartOf":{"@id":"https://duckinitiative.com/#site"},"publisher":{"@id":"https://duckinitiative.com/#org"},"about":{"@id":"https://duckinitiative.com/polygraph/#software"},"inLanguage":"es","@type":"TechArticle","headline":"Blender dice 8, Unity dice 24. ¿Por qué?","author":{"@id":"https://duckinitiative.com/#org"},"image":"https://duckinitiative.com/polygraph/press/thumbs/polygraph-02-why-counts-differ.jpg","datePublished":"2026-11-30","dateModified":"2026-11-30"},{"@type":"Organization","@id":"https://duckinitiative.com/#org","name":"Duck Initiative","url":"https://duckinitiative.com/","logo":{"@type":"ImageObject","url":"https://duckinitiative.com/img/duck-512.png","width":512,"height":512},"description":"A small studio making add-ons for Blender. Its add-ons are sold under the label Waddle by Duck Initiative.","email":"hello@duckinitiative.com","brand":{"@type":"Brand","@id":"https://duckinitiative.com/#waddle","name":"Waddle by Duck Initiative","url":"https://duckinitiative.com/waddle.html"},"contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@duckinitiative.com","availableLanguage":"en"},{"@type":"ContactPoint","contactType":"press","email":"hello@duckinitiative.com","availableLanguage":"en"}],"sameAs":["https://waddlebyduck.gumroad.com/","https://superhivemarket.com/creators/waddlebyduck","https://vimeo.com/duckinitiative","https://waddlebyduck.itch.io/","https://www.cgtrader.com/designers/waddlebyduck","https://www.instagram.com/duckinitiative/","https://www.threads.com/@duckinitiative","https://www.tiktok.com/@duckinitiative","https://x.com/duck_initiative","https://bsky.app/profile/duckinitiative.com"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Duck Initiative","item":"https://duckinitiative.com/"},{"@type":"ListItem","position":2,"name":"Waddle","item":"https://duckinitiative.com/waddle.html"},{"@type":"ListItem","position":3,"name":"Add-ons para Blender","item":"https://duckinitiative.com/addons.html"},{"@type":"ListItem","position":4,"name":"Polygraph","item":"https://duckinitiative.com/polygraph/"},{"@type":"ListItem","position":5,"name":"Blender dice 8, Unity dice 24. ¿Por qué?","item":"https://duckinitiative.com/polygraph/es/vertex-count/"}]}]}</script>
+<script data-goatcounter="https://duckinitiative.goatcounter.com/count" async src="/assets/js/count.js"></script>
+<script defer src="/assets/js/clicks.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="vbar">
+<a class="vbar-home" href="/" aria-label="Duck Initiative"><img src="/polygraph/press/thumbs/duck-initiative-logo.jpg" alt="" width="36" height="36" decoding="async"><span>Duck Initiative</span></a>
+<nav class="vbar-crumb" aria-label="Ubicación de esta página"><a href="/waddle.html">Waddle</a><span aria-hidden="true">›</span><a href="/addons.html">Add-ons</a><span aria-hidden="true">›</span><b>Polygraph</b></nav>
+<nav class="vbar-tabs" aria-label="Páginas de Polygraph"><a href="/polygraph/">Guía</a><a href="/polygraph/#editions">Ediciones</a><a href="/polygraph/license/">Licencia</a><a href="/polygraph/refunds/">Reembolsos</a><a href="/polygraph/press/">Prensa</a></nav>
+</header>
+<div class="vbars" aria-hidden="true"><i style="background:#ECEBF5"></i><i style="background:#FFE600"></i><i style="background:#19E3FF"></i><i style="background:#2BF0A0"></i><i style="background:#FF2E93"></i><i style="background:#E63F0A"></i><i style="background:#2B3BFF"></i></div>
+<div class="masthead"><div class="in">
+<a class="home" href="/polygraph/" aria-label="Guía de Polygraph"><svg class="logo" role="img" aria-label="Polygraph" xmlns="http://www.w3.org/2000/svg" viewBox="-4.81 -78.8 598.825 104.8"><title>Polygraph</title><path style="fill: var(--pen)" d="M0.114 -48.241Q2.495 -58.955 5.405 -63.843Q10.004 -71.569 18.172 -71.569Q23.047 -71.569 27.697 -65.984Q29.854 -63.393 34.025 -56.694Q42.43 -43.194 45.895 -43.194Q49.82 -43.194 58.134 -46.828Q69.969 -52 77.858 -52H122.215Q124.204 -52 125.609 -50.594Q127.015 -49.188 127.015 -47.2Q127.015 -45.212 125.609 -43.806Q124.204 -42.4 122.215 -42.4H77.858Q71.975 -42.4 61.978 -38.031Q51.826 -33.594 45.895 -33.594Q39.649 -33.594 33.787 -40.266Q30.896 -43.555 25.875 -51.62Q19.432 -61.969 18.172 -61.969Q15.461 -61.969 13.654 -58.933Q11.532 -55.368 9.486 -46.159Q9.054 -44.218 7.377 -43.15Q5.7 -42.083 3.759 -42.514Q1.818 -42.946 0.75 -44.623Q-0.317 -46.3 0.114 -48.241Z"/><path style="fill: var(--ink)" d="M0.114 -5.841Q2.495 -16.555 5.405 -21.443Q10.004 -29.169 18.172 -29.169Q23.047 -29.169 27.697 -23.584Q29.854 -20.993 34.025 -14.294Q42.43 -0.794 45.895 -0.794Q49.82 -0.794 58.134 -4.428Q69.969 -9.6 77.858 -9.6H122.215Q124.204 -9.6 125.609 -8.194Q127.015 -6.788 127.015 -4.8Q127.015 -2.812 125.609 -1.406Q124.204 0 122.215 0H77.858Q71.975 0 61.978 4.369Q51.826 8.806 45.895 8.806Q39.649 8.806 33.787 2.134Q30.896 -1.156 25.875 -9.22Q19.432 -19.569 18.172 -19.569Q15.461 -19.569 13.654 -16.533Q11.532 -12.968 9.486 -3.759Q9.054 -1.818 7.377 -0.75Q5.7 0.317 3.759 -0.114Q1.818 -0.546 0.75 -2.223Q-0.317 -3.9 0.114 -5.841Z"/><path style="fill: var(--ink)" d="M157.02 20V-52H167.92V-43.4H168.42Q170.02 -48.1 173.92 -50.65Q177.82 -53.2 183.02 -53.2Q189.62 -53.2 194.22 -49.95Q198.82 -46.7 201.27 -40.65Q203.72 -34.6 203.72 -26Q203.72 -17.5 201.27 -11.4Q198.82 -5.3 194.22 -2.05Q189.62 1.2 183.02 1.2Q177.82 1.2 174.02 -1.4Q170.22 -4 168.42 -8.6H167.92V20ZM179.72 -8Q185.42 -8 188.82 -11.75Q192.22 -15.5 192.22 -21.5V-30.5Q192.22 -36.5 188.82 -40.2Q185.42 -43.9 179.72 -43.9Q176.42 -43.9 173.77 -42.8Q171.12 -41.7 169.52 -39.7Q167.92 -37.7 167.92 -35V-17.4Q167.92 -14.4 169.52 -12.35Q171.12 -10.3 173.77 -9.15Q176.42 -8 179.72 -8Z M235.52 1.2Q228.22 1.2 222.87 -2.15Q217.52 -5.5 214.57 -11.6Q211.62 -17.7 211.62 -26Q211.62 -34.3 214.57 -40.4Q217.52 -46.5 222.87 -49.85Q228.22 -53.2 235.52 -53.2Q242.72 -53.2 248.07 -49.85Q253.42 -46.5 256.37 -40.4Q259.32 -34.3 259.32 -26Q259.32 -17.7 256.37 -11.6Q253.42 -5.5 248.07 -2.15Q242.72 1.2 235.52 1.2ZM235.52 -7.9Q241.12 -7.9 244.47 -11.35Q247.82 -14.8 247.82 -21.6V-30.4Q247.82 -37.2 244.47 -40.65Q241.12 -44.1 235.52 -44.1Q230.02 -44.1 226.57 -40.65Q223.12 -37.2 223.12 -30.4V-21.6Q223.12 -14.8 226.57 -11.35Q230.02 -7.9 235.52 -7.9Z M288.52 0H281.62Q276.02 0 273.22 -2.95Q270.42 -5.9 270.42 -10.9V-74H281.32V-8.9H288.52Z M318.62 -21.4 329.02 -52H339.52L317.62 10.3Q316.42 13.8 314.77 15.95Q313.12 18.1 310.57 19.05Q308.02 20 303.92 20H297.62V11.1H306.42L309.42 2.3L290.52 -52H301.42L311.82 -21.4L314.82 -10.1H315.32Z M390.62 4.9Q390.62 10.3 387.87 13.95Q385.12 17.6 379.32 19.4Q373.52 21.2 364.12 21.2Q355.72 21.2 350.47 19.7Q345.22 18.2 342.87 15.4Q340.52 12.6 340.52 8.7Q340.52 4.4 342.87 1.95Q345.22 -0.5 349.42 -1.3V-2.4Q346.52 -3.3 345.02 -5.4Q343.52 -7.5 343.52 -10.4Q343.52 -14.4 346.27 -16.55Q349.02 -18.7 352.82 -19.6V-20Q348.12 -22.2 345.67 -26.2Q343.22 -30.2 343.22 -35.4Q343.22 -40.7 345.67 -44.7Q348.12 -48.7 352.77 -50.95Q357.42 -53.2 363.92 -53.2Q366.62 -53.2 368.97 -52.8Q371.32 -52.4 373.42 -51.6V-53Q373.42 -56.5 375.12 -58.4Q376.82 -60.3 380.22 -60.3H388.12V-51.6H377.62V-49.5Q381.12 -47.1 382.97 -43.5Q384.82 -39.9 384.82 -35.4Q384.82 -30.2 382.37 -26.2Q379.92 -22.2 375.27 -20Q370.62 -17.8 364.02 -17.8Q362.12 -17.8 360.37 -18Q358.62 -18.2 357.22 -18.6Q355.32 -17.9 353.82 -16.65Q352.32 -15.4 352.32 -13.4Q352.32 -11.3 354.17 -10.4Q356.02 -9.5 359.52 -9.5H372.32Q381.92 -9.5 386.27 -5.7Q390.62 -1.9 390.62 4.9ZM380.42 6.1Q380.42 3.3 378.27 1.75Q376.12 0.2 370.82 0.2H353.22Q351.42 1.2 350.57 2.75Q349.72 4.3 349.72 6.2Q349.72 9.3 352.22 11.3Q354.72 13.3 360.82 13.3H367.62Q374.02 13.3 377.22 11.5Q380.42 9.7 380.42 6.1ZM364.02 -25.6Q368.82 -25.6 371.47 -27.8Q374.12 -30 374.12 -34.4V-36.5Q374.12 -40.9 371.47 -43.1Q368.82 -45.3 364.02 -45.3Q359.22 -45.3 356.57 -43.1Q353.92 -40.9 353.92 -36.5V-34.4Q353.92 -30 356.57 -27.8Q359.22 -25.6 364.02 -25.6Z M408.62 0H397.72V-52H408.62V-41.7H409.12Q409.92 -44.3 411.67 -46.65Q413.42 -49 416.32 -50.5Q419.22 -52 423.42 -52H426.32V-41.5H422.02Q417.72 -41.5 414.72 -40.5Q411.72 -39.5 410.17 -37.7Q408.62 -35.9 408.62 -33.2Z M478.42 0H472.32Q469.32 0 467.17 -1.35Q465.02 -2.7 463.92 -5.2Q463.22 -6.8 463.02 -8.7H462.42Q460.92 -3.9 456.92 -1.35Q452.92 1.2 447.22 1.2Q439.22 1.2 434.82 -3Q430.42 -7.2 430.42 -14.3Q430.42 -19.5 432.97 -22.95Q435.52 -26.4 440.42 -28.15Q445.32 -29.9 452.62 -29.9H462.02V-34.3Q462.02 -39 459.42 -41.65Q456.82 -44.3 451.32 -44.3Q446.82 -44.3 443.87 -42.25Q440.92 -40.2 438.92 -37.2L432.42 -43.1Q435.02 -47.5 439.77 -50.35Q444.52 -53.2 452.02 -53.2Q462.02 -53.2 467.47 -48.45Q472.92 -43.7 472.92 -35V-8.9H478.42ZM462.02 -22.9H452.82Q447.12 -22.9 444.32 -21.1Q441.52 -19.3 441.52 -15.9V-14.1Q441.52 -10.7 443.92 -8.9Q446.32 -7.1 450.32 -7.1Q453.72 -7.1 456.32 -8.1Q458.92 -9.1 460.47 -11Q462.02 -12.9 462.02 -15.4Z M488.12 20V-52H499.02V-43.4H499.52Q501.12 -48.1 505.02 -50.65Q508.92 -53.2 514.12 -53.2Q520.72 -53.2 525.32 -49.95Q529.92 -46.7 532.37 -40.65Q534.82 -34.6 534.82 -26Q534.82 -17.5 532.37 -11.4Q529.92 -5.3 525.32 -2.05Q520.72 1.2 514.12 1.2Q508.92 1.2 505.12 -1.4Q501.32 -4 499.52 -8.6H499.02V20ZM510.82 -8Q516.52 -8 519.92 -11.75Q523.32 -15.5 523.32 -21.5V-30.5Q523.32 -36.5 519.92 -40.2Q516.52 -43.9 510.82 -43.9Q507.52 -43.9 504.87 -42.8Q502.22 -41.7 500.62 -39.7Q499.02 -37.7 499.02 -35V-17.4Q499.02 -14.4 500.62 -12.35Q502.22 -10.3 504.87 -9.15Q507.52 -8 510.82 -8Z M546.32 0V-74H557.22V-43.4H557.72Q559.42 -47.6 562.87 -50.4Q566.32 -53.2 572.32 -53.2Q580.32 -53.2 584.77 -47.9Q589.22 -42.6 589.22 -33V0H578.32V-31.7Q578.32 -37.8 575.97 -40.85Q573.62 -43.9 568.52 -43.9Q565.62 -43.9 563.07 -42.95Q560.52 -42 558.87 -40Q557.22 -38 557.22 -35V0Z"/></svg>
+</a>
+<div class="eyebrow">Polygraph · A fondo</div>
+<h1>Blender dice 8, Unity dice 24. ¿Por qué?</h1>
+<p class="lede">Añade el cubo por defecto y las estadísticas de Blender marcarán 8 vértices. Impórtalo en Unity, Unreal, Godot o cualquier visor de glTF y verás 24. No es un error: sencillamente, cada uno cuenta una cosa distinta.</p>
+<div class="meta"><span>Actualizado el <b>30 de noviembre de 2026</b></span><span>Unity, Unreal, Godot y glTF</span><span>Unos 6 minutos de lectura</span><details class="langs"><summary title="Esta página en otros idiomas" aria-label="Esta página en otros idiomas: Español"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.4 3.4 3.4 14.6 0 18M12 3c-3.4 3.4-3.4 14.6 0 18"/></svg>Español</summary><ul><li><a href="https://duckinitiative.com/polygraph/id/vertex-count/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="https://duckinitiative.com/polygraph/cs/vertex-count/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="https://duckinitiative.com/polygraph/de/vertex-count/" hreflang="de" lang="de">Deutsch</a></li><li><a href="https://duckinitiative.com/polygraph/vertex-count/" hreflang="en" lang="en">English</a></li><li><b lang="es" aria-current="page">Español</b></li><li><a href="https://duckinitiative.com/polygraph/fr/vertex-count/" hreflang="fr" lang="fr">Français</a></li><li><a href="https://duckinitiative.com/polygraph/it/vertex-count/" hreflang="it" lang="it">Italiano</a></li><li><a href="https://duckinitiative.com/polygraph/nl/vertex-count/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="https://duckinitiative.com/polygraph/pl/vertex-count/" hreflang="pl" lang="pl">Polski</a></li><li><a href="https://duckinitiative.com/polygraph/pt-BR/vertex-count/" hreflang="pt-BR" lang="pt-BR">Português</a></li><li><a href="https://duckinitiative.com/polygraph/vi/vertex-count/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="https://duckinitiative.com/polygraph/tr/vertex-count/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="https://duckinitiative.com/polygraph/ru/vertex-count/" hreflang="ru" lang="ru">Русский</a></li><li><a href="https://duckinitiative.com/polygraph/uk/vertex-count/" hreflang="uk" lang="uk">Українська</a></li><li><a href="https://duckinitiative.com/polygraph/ja/vertex-count/" hreflang="ja" lang="ja">日本語</a></li><li><a href="https://duckinitiative.com/polygraph/ko/vertex-count/" hreflang="ko" lang="ko">한국어</a></li><li><a href="https://duckinitiative.com/polygraph/zh-Hans/vertex-count/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="https://duckinitiative.com/polygraph/zh-Hant/vertex-count/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li></ul></details></div>
+<div class="kit"><a class="btn" href="https://waddlebyduck.gumroad.com/l/polygraph-free">Descargar Polygraph Free</a><span class="note"><a href="/polygraph/">Polygraph</a>, nuestro add-on para Blender, te muestra sin salir de Blender cuántos vértices recibirán Unity, Unreal o glTF. Lo hacen todas las ediciones, también la Free.</span></div>
+<svg class="trace" viewBox="0 0 520 40" aria-hidden="true" preserveAspectRatio="none">
+<line x1="0" y1="17" x2="520" y2="17" stroke="var(--near)" stroke-width="1.5" stroke-dasharray="6 5"/>
+<polyline fill="none" stroke="var(--pen)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+ points="0,34 40,31 80,24 105,17"/>
+<polyline fill="none" stroke="var(--over)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+ points="105,17 125,9 165,5 205,8 240,6 275,13 286,17"/>
+<polyline fill="none" stroke="var(--pen)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+ points="286,17 320,23 365,27 420,29 470,30 520,30"/>
+</svg>
+</div></div>
+<div class="wrap">
+<nav class="index" aria-label="Contenido"><div class="eyebrow">Contenido</div><ol><li><a href="#short">En pocas palabras</a></li><li><a href="#cube">El cubo</a></li><li><a href="#causes">Qué divide un vértice</a></li><li><a href="#sphere">Hasta dónde llega</a></li><li><a href="#matters">Por qué importa</a></li><li><a href="#fewer">Menos divisiones</a></li><li><a href="#check">Comprobarlo en Blender</a></li></ol></nav>
+<main id="main">
+<section id="short"><h2><span class="no" aria-hidden="true">01</span>En pocas palabras</h2>
+
+<p>Para Blender, un vértice es un punto en el espacio. Las normales, las coordenadas UV y los colores se guardan en las esquinas de las caras, así que un mismo vértice puede mostrar un valor distinto a cada cara que lo rodea.</p>
+<p>Un motor de juego no puede guardarlo así. Para la tarjeta gráfica, un vértice es una posición junto con su normal, una coordenada UV por cada mapa UV, un color y, si usas mapas de normales, una tangente. Cuando las caras que rodean un punto necesitan valores distintos, el motor tiene que crear un vértice aparte para cada una.</p>
+<p>Los triángulos, en cambio, no cambian: el cubo tiene 12 en Blender y 12 en el motor. Lo único que crece es el número de vértices.</p>
+
+</section><section id="cube"><h2><span class="no" aria-hidden="true">02</span>El cubo, esquina por esquina</h2>
+
+<p>Cada esquina del cubo toca tres caras. Como las caras son planas y miran hacia tres direcciones distintas, la esquina necesita tres normales, y el motor la guarda tres veces. Ocho esquinas por tres vértices: 24.</p>
+<figure><img src="/polygraph/es/vertex-count/why-counts-differ.jpg" alt="Diagrama: un cubo con 8 vértices en Blender y el mismo cubo en un motor con las caras separadas, 4 vértices en cada una de sus 6 caras" width="1200" height="600" loading="lazy" decoding="async"><figcaption>Una posición, tres caras, tres vértices. Las costuras UV dividen los vértices de la misma forma.</figcaption></figure>
+<p>El mapa UV también lo dividiría por sí solo. El cubo por defecto se despliega en forma de cruz y la mayoría de sus esquinas caen en más de un sitio de esa cruz. Aunque apliques Shade Smooth para que las normales coincidan, el mapa UV basta para subirlo de 8 a 14. En el cubo plano, las dos causas se solapan; por eso Polygraph, nuestro add-on para Blender, reparte la diferencia en 10 por aristas duras y 6 por el mapa UV.</p>
+
+</section><section id="causes"><h2><span class="no" aria-hidden="true">03</span>Qué divide un vértice</h2>
+
+<p>El cubo muestra las dos causas principales. Esta es la lista completa, y no todos los motores las tratan igual.</p>
+<dl class="panels">
+<dt>Aristas duras</dt><dd>El sombreado plano, las aristas marcadas como Sharp y las que superan el ángulo de Smooth by Angle (Auto Smooth antes de Blender 4.1). Las caras a cada lado conservan sus propias normales, así que se divide cada vértice a lo largo de la arista.</dd>
+<dt>Costuras UV</dt><dd>Un vértice sobre una costura tiene una coordenada UV en cada isla, y el motor necesita un vértice por cada una. Cuentan todos los mapas UV, no solo el que usas para texturizar, así que un segundo mapa para lightmaps puede añadir sus propias divisiones.</dd>
+<dt>Colores</dt><dd>Un Color Attribute pintado sobre las esquinas de las caras divide un vértice allí donde su valor cambia de un lado a otro de una arista, igual que una coordenada UV, siempre que se exporte con la malla.</dd>
+<dt>UV en espejo</dt><dd>Unity y Unreal calculan tangentes para los mapas de normales. Donde una isla UV está en espejo, la tangente se invierte y los vértices sobre el eje de simetría se dividen. El exportador glTF de Blender no escribe tangentes a menos que se lo pidas, así que glTF se libra de esto.</dd>
+<dt>Bordes entre materiales</dt><dd>El exportador glTF de Blender escribe una primitiva por material, así que los vértices del borde entre dos materiales se escriben dos veces. Unity y Unreal guardan una sola lista de vértices para todos los materiales de una malla y ahí no dividen nada.</dd>
+<dt>Duplicados sin fusionar</dt><dd>Unity y Unreal sueldan los vértices que están en el mismo punto y coinciden en todo lo demás. glTF conserva los vértices de Blender tal cual, así que los duplicados que nunca fusionaste siguen ahí.</dd>
+</dl>
+
+</section><section id="sphere"><h2><span class="no" aria-hidden="true">04</span>Hasta dónde puede llegar</h2>
+
+<p>Toma la UV Sphere de Blender con sus valores por defecto: 32 segmentos y 16 anillos. Las estadísticas marcan 482 vértices.</p>
+<ul class="short">
+<li><b>Shade Flat: 1984 en glTF.</b> Ninguna cara comparte normal con otra, así que cada esquina de cara se convierte en un vértice: 4 por cada quad y 3 por cada triángulo alrededor de los polos.</li>
+<li><b>Shade Smooth: 559 en glTF.</b> Ahora las normales coinciden. Queda la costura UV de polo a polo, que añade 15, y los dos polos: cada vértice del polo se encuentra con 32 coordenadas UV distintas, así que cada uno añade 31.</li>
+</ul>
+<p>El sombreado plano es el peor caso: cada esquina de cara se convierte en un vértice propio. En una malla cerrada de quads eso supone unas cuatro veces la cifra de Blender, y en una triangulada, unas seis. De ahí salen los hilos de foro sobre vértices que se triplican al exportar. La mayoría de los modelos reales quedan en algún punto intermedio, según cuántas aristas duras y costuras tengan.</p>
+
+</section><section id="matters"><h2><span class="no" aria-hidden="true">05</span>Por qué importa la cifra del motor</h2>
+
+<p>La memoria y el procesamiento de vértices en la tarjeta gráfica dependen de la cifra del motor, no de la de Blender. Además, algunas plataformas fijan sus límites directamente en vértices:</p>
+<ul class="short">
+<li>Una malla con índices de 16 bits admite como máximo 65 535 vértices. La guía de rendimiento de Android recomienda no pasar de ahí; por encima, la malla necesita índices de 32 bits.</li>
+<li>Second Life acepta hasta 65 536 vértices por modelo.</li>
+<li>El validador de UEFN de Fortnite avisa cuando una malla supera los 30 000 vértices.</li>
+</ul>
+<p>Según las estadísticas de Blender, una malla puede quedar muy por debajo de los tres límites y aun así superarlos en el motor. La mayoría de los presupuestos se expresan en triángulos, que sí coinciden, así que revisa las dos cifras. En <a href="/polygraph/es/budgets/">Presupuestos de polígonos por plataforma</a> tienes los límites, cada uno con su fuente.</p>
+
+</section><section id="fewer"><h2><span class="no" aria-hidden="true">06</span>Menos divisiones, el mismo aspecto</h2>
+
+<ul class="short">
+<li><b>Pon las costuras UV en las aristas duras.</b> Ahí el vértice ya se divide por la normal, así que una costura en la misma arista no cuesta nada más.</li>
+<li><b>Endurece solo lo necesario.</b> Usa Shade Smooth o Smooth by Angle y marca como Sharp solo las aristas que deban verse duras.</li>
+<li><b>Equilibra costuras y estiramiento.</b> Menos islas UV, pero más grandes, significa menos divisiones, aunque también más distorsión en la textura.</li>
+<li><b>Quita lo que el juego no va a usar.</b> Un UV de lightmap con sus propias costuras, o un Color Attribute que solo pintaste como máscara, añade divisiones que el motor arrastra sin necesidad.</li>
+<li><b>Para glTF, fusiona los duplicados y vigila los materiales.</b> En glTF los duplicados siguen siendo duplicados, y cada borde entre materiales de una malla se escribe dos veces.</li>
+</ul>
+
+</section><section id="check"><h2><span class="no" aria-hidden="true">07</span>Cómo comprobarlo en Blender</h2>
+
+<p>El overlay de estadísticas de Blender (en el 3D Viewport, Overlays y luego Statistics) muestra vértices y triángulos. La cifra de triángulos es justo la que recibirá el motor. La de vértices cuenta posiciones, no los vértices del motor.</p>
+<p>Polygraph cuenta igual que cada importador. Elige glTF, Unity o Unreal Engine en la parte superior de su panel y todas las cifras se calcularán para ese destino. El panel Active Object desglosa lo que añade cada causa, para que veas cuánto te cuesta cada costura o arista dura. El recuento por motor viene en todas las ediciones, también en la Free.</p>
+<figure><img src="/polygraph/press/thumbs/polygraph-cube-8-vs-24.jpg" alt="Blender con el cubo por defecto. El overlay de estadísticas muestra 8 vértices y 12 triángulos. El panel de Polygraph muestra 24 vértices en glTF: 10 por las aristas duras y 6 por el mapa UV." width="1200" height="675" loading="lazy" decoding="async"><figcaption>Las estadísticas de Blender dicen 8. Polygraph dice que glTF recibirá 24: <b>10 por aristas duras y 6 por el mapa UV</b>.</figcaption></figure>
+<p>Sin add-on, toca exportar el modelo, importarlo en el motor y mirar la cifra allí: Unity la muestra en la vista previa de la malla en el Inspector, y Unreal, en el Static Mesh Editor.</p>
+<p>La sección <a href="/polygraph/#engine-counts">Engine counts</a> de la guía explica cómo Polygraph reproduce cada importador, y en <a href="/polygraph/#editions">Ediciones</a> están las descargas (ambas en inglés).</p>
+<div class="where"><a class="btn" href="https://waddlebyduck.gumroad.com/l/polygraph-free">Descargar Polygraph Free</a><a class="btn" href="https://waddlebyduck.gumroad.com/l/polygraph">Comprar Polygraph Pro</a><a class="btn" href="/polygraph/">Sobre Polygraph</a></div>
+<form class="news" action="https://buttondown.com/api/emails/embed-subscribe/duckinitiative" method="post">
+<label for="news-email">Recibe un correo cuando salga una nueva versión de Polygraph</label>
+<div class="row"><input type="email" id="news-email" name="email" required autocomplete="email" spellcheck="false" placeholder="you@example.com"><input type="hidden" name="embed" value="1"><input type="hidden" name="utm_source" value="duckinitiative.com"><input type="hidden" name="utm_medium" value="website"><input type="hidden" name="utm_campaign" value="vertex-count-es"><button class="btn" type="submit">Suscribirme</button></div>
+<p class="fine">Solo novedades de versiones y cambios en los límites de las plataformas, unas pocas veces al año y en inglés. Todos los correos incluyen un enlace para darte de baja. <a href="/index.html#privacy">Qué pasa con tu dirección</a></p>
+</form>
+
+</section>
+</main>
+</div>
+<footer><div class="in"><nav class="links" aria-label="Sitio"><a href="/polygraph/">Guía</a><a href="/polygraph/license/">Licencia</a><a href="/polygraph/refunds/">Reembolsos</a><a href="/polygraph/press/">Prensa</a><a href="mailto:support@duckinitiative.com">support@duckinitiative.com</a></nav>
+<p>Polygraph es obra de Waddle by Duck Initiative. Blender es una marca de la Blender Foundation; Polygraph no está hecho por la Blender Foundation ni tiene relación con ella.</p>
+<nav class="links site" aria-label="Duck Initiative"><a href="/index.html">Duck Initiative</a><a href="/waddle.html">Waddle, la tienda</a><a href="/addons.html">Todos los add-ons</a></nav>
+<nav class="links site" aria-label="Sigue a Duck Initiative"><a href="https://www.instagram.com/duckinitiative/">Instagram</a><a href="https://www.threads.com/@duckinitiative">Threads</a><a href="https://www.tiktok.com/@duckinitiative">TikTok</a><a href="https://x.com/duck_initiative">X</a><a href="https://bsky.app/profile/duckinitiative.com">Bluesky</a><a href="https://vimeo.com/duckinitiative">Vimeo</a></nav>
+</div></footer>
+<script src="/polygraph/pg.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proč Blender ukazuje 8 vrcholů a Unity 24</title>
+<meta name="description" content="Na výchozí krychli napočítá Blender 8 vrcholů, Unity, Unreal, Godot a glTF 24. Proč počet vrcholů při importu stoupne, co vrchol rozdělí a jak ho udržet na uzdě.">
+<link rel="canonical" href="https://duckinitiative.com/polygraph/cs/vertex-count/">
+<link rel="alternate" hreflang="en" href="https://duckinitiative.com/polygraph/vertex-count/">
+<link rel="alternate" hreflang="de" href="https://duckinitiative.com/polygraph/de/vertex-count/">
+<link rel="alternate" hreflang="es" href="https://duckinitiative.com/polygraph/es/vertex-count/">
+<link rel="alternate" hreflang="fr" href="https://duckinitiative.com/polygraph/fr/vertex-count/">
+<link rel="alternate" hreflang="pt-BR" href="https://duckinitiative.com/polygraph/pt-BR/vertex-count/">
+<link rel="alternate" hreflang="ja" href="https://duckinitiative.com/polygraph/ja/vertex-count/">
+<link rel="alternate" hreflang="it" href="https://duckinitiative.com/polygraph/it/vertex-count/">
+<link rel="alternate" hreflang="nl" href="https://duckinitiative.com/polygraph/nl/vertex-count/">
+<link rel="alternate" hreflang="pl" href="https://duckinitiative.com/polygraph/pl/vertex-count/">
+<link rel="alternate" hreflang="cs" href="https://duckinitiative.com/polygraph/cs/vertex-count/">
+<link rel="alternate" hreflang="tr" href="https://duckinitiative.com/polygraph/tr/vertex-count/">
+<link rel="alternate" hreflang="ru" href="https://duckinitiative.com/polygraph/ru/vertex-count/">
+<link rel="alternate" hreflang="uk" href="https://duckinitiative.com/polygraph/uk/vertex-count/">
+<link rel="alternate" hreflang="ko" href="https://duckinitiative.com/polygraph/ko/vertex-count/">
+<link rel="alternate" hreflang="zh-Hans" href="https://duckinitiative.com/polygraph/zh-Hans/vertex-count/">
+<link rel="alternate" hreflang="zh-Hant" href="https://duckinitiative.com/polygraph/zh-Hant/vertex-count/">
+<link rel="alternate" hreflang="id" href="https://duckinitiative.com/polygraph/id/vertex-count/">
+<link rel="alternate" hreflang="vi" href="https://duckinitiative.com/polygraph/vi/vertex-count/">
+<link rel="alternate" hreflang="x-default" href="https://duckinitiative.com/polygraph/vertex-count/">
+<link rel="icon" href="/polygraph/favicon.ico" sizes="32x32">
+<link rel="icon" href="/polygraph/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/polygraph/apple-touch-icon.png">
+<link rel="manifest" href="/polygraph/site.webmanifest">
+<meta name="theme-color" content="#241A40">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Polygraph">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="Blender ukazuje 8, Unity 24. Jak je to možné?">
+<meta property="og:description" content="Na výchozí krychli napočítá Blender 8 vrcholů, Unity, Unreal, Godot a glTF 24. Proč počet vrcholů při importu stoupne, co vrchol rozdělí a jak ho udržet na uzdě.">
+<meta property="og:url" content="https://duckinitiative.com/polygraph/cs/vertex-count/">
+<meta property="og:image" content="https://duckinitiative.com/polygraph/press/thumbs/polygraph-02-why-counts-differ.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="Krychle: 8 vrcholů v Blenderu, 24 v Unity, Unrealu a glTF">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark">
+<link rel="preload" href="/polygraph/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/polygraph/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/polygraph/fonts/plex-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/polygraph/pg.css">
+<style>.meta details.langs{position:relative;border:2px solid var(--edge);background:rgba(10,5,46,.7)}.langs summary{display:flex;align-items:center;gap:8px;padding:8px 12px;cursor:pointer;list-style:none;color:var(--yellow);font-weight:600}.langs summary::-webkit-details-marker{display:none}.langs summary::after{content:"";width:7px;height:7px;margin:0 2px 0 4px;border:solid var(--cyan);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}.langs[open] summary::after{transform:translateY(2px) rotate(-135deg)}.langs summary:hover,.langs summary:focus-visible{background:var(--raise)}.langs svg{width:16px;height:16px;flex:none;color:var(--cyan)}.langs ul{position:absolute;z-index:40;left:-2px;top:100%;margin:2px 0 0;padding:6px;list-style:none;display:grid;grid-template-columns:repeat(2,max-content);background:var(--deck);border:2px solid var(--edge);box-shadow:0 12px 30px rgba(0,0,0,.55)}.langs li{margin:0}.langs li a,.langs li b{display:block;padding:8px 12px;font:500 15px/1.3 var(--sans);white-space:nowrap}.langs li a{color:var(--ink);text-decoration:none}.langs li a:hover,.langs li a:focus-visible{background:var(--raise);color:var(--yellow)}.langs li b{color:var(--yellow);font-weight:600}@media (max-width:600px){.meta details.langs{flex-basis:100%}.langs ul{position:static;margin:0;padding:0 4px 6px;border:0;box-shadow:none;background:none;grid-template-columns:repeat(2,minmax(0,1fr))}.langs li a,.langs li b{white-space:normal}}@media print{.meta details.langs{display:none}}</style>
+<style>@font-face{font-family:"IBM Plex Sans";src:url("/polygraph/fonts/plex-sans-latin-ext.woff2") format("woff2");font-weight:100 700;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"IBM Plex Mono";src:url("/polygraph/fonts/plex-mono-latin-ext.woff2") format("woff2");font-weight:400 600;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://duckinitiative.com/polygraph/cs/vertex-count/#page","url":"https://duckinitiative.com/polygraph/cs/vertex-count/","name":"Blender ukazuje 8, Unity 24. Jak je to možné?","description":"Na výchozí krychli napočítá Blender 8 vrcholů, Unity, Unreal, Godot a glTF 24. Proč počet vrcholů při importu stoupne, co vrchol rozdělí a jak ho udržet na uzdě.","isPartOf":{"@id":"https://duckinitiative.com/#site"},"publisher":{"@id":"https://duckinitiative.com/#org"},"about":{"@id":"https://duckinitiative.com/polygraph/#software"},"inLanguage":"cs","@type":"TechArticle","headline":"Blender ukazuje 8, Unity 24. Jak je to možné?","author":{"@id":"https://duckinitiative.com/#org"},"image":"https://duckinitiative.com/polygraph/press/thumbs/polygraph-02-why-counts-differ.jpg","datePublished":"2026-11-30","dateModified":"2026-11-30"},{"@type":"Organization","@id":"https://duckinitiative.com/#org","name":"Duck Initiative","url":"https://duckinitiative.com/","logo":{"@type":"ImageObject","url":"https://duckinitiative.com/img/duck-512.png","width":512,"height":512},"description":"A small studio making add-ons for Blender. Its add-ons are sold under the label Waddle by Duck Initiative.","email":"hello@duckinitiative.com","brand":{"@type":"Brand","@id":"https://duckinitiative.com/#waddle","name":"Waddle by Duck Initiative","url":"https://duckinitiative.com/waddle.html"},"contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@duckinitiative.com","availableLanguage":"en"},{"@type":"ContactPoint","contactType":"press","email":"hello@duckinitiative.com","availableLanguage":"en"}],"sameAs":["https://waddlebyduck.gumroad.com/","https://superhivemarket.com/creators/waddlebyduck","https://vimeo.com/duckinitiative","https://waddlebyduck.itch.io/","https://www.cgtrader.com/designers/waddlebyduck","https://www.instagram.com/duckinitiative/","https://www.threads.com/@duckinitiative","https://www.tiktok.com/@duckinitiative","https://x.com/duck_initiative","https://bsky.app/profile/duckinitiative.com"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Duck Initiative","item":"https://duckinitiative.com/"},{"@type":"ListItem","position":2,"name":"Waddle","item":"https://duckinitiative.com/waddle.html"},{"@type":"ListItem","position":3,"name":"Doplňky pro Blender","item":"https://duckinitiative.com/addons.html"},{"@type":"ListItem","position":4,"name":"Polygraph","item":"https://duckinitiative.com/polygraph/"},{"@type":"ListItem","position":5,"name":"Blender ukazuje 8, Unity 24. Jak je to možné?","item":"https://duckinitiative.com/polygraph/cs/vertex-count/"}]}]}</script>
+<script data-goatcounter="https://duckinitiative.goatcounter.com/count" async src="/assets/js/count.js"></script>
+<script defer src="/assets/js/clicks.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Přejít na obsah</a>
+<header class="vbar">
+<a class="vbar-home" href="/" aria-label="Duck Initiative"><img src="/polygraph/press/thumbs/duck-initiative-logo.jpg" alt="" width="36" height="36" decoding="async"><span>Duck Initiative</span></a>
+<nav class="vbar-crumb" aria-label="Drobečková navigace"><a href="/waddle.html">Waddle</a><span aria-hidden="true">›</span><a href="/addons.html">Doplňky</a><span aria-hidden="true">›</span><b>Polygraph</b></nav>
+<nav class="vbar-tabs" aria-label="Stránky Polygraph"><a href="/polygraph/">Průvodce</a><a href="/polygraph/#editions">Edice</a><a href="/polygraph/license/">Licence</a><a href="/polygraph/refunds/">Vrácení peněz</a><a href="/polygraph/press/">Pro média</a></nav>
+</header>
+<div class="vbars" aria-hidden="true"><i style="background:#ECEBF5"></i><i style="background:#FFE600"></i><i style="background:#19E3FF"></i><i style="background:#2BF0A0"></i><i style="background:#FF2E93"></i><i style="background:#E63F0A"></i><i style="background:#2B3BFF"></i></div>
+<div class="masthead"><div class="in">
+<a class="home" href="/polygraph/" aria-label="Průvodce Polygraph"><svg class="logo" role="img" aria-label="Polygraph" xmlns="http://www.w3.org/2000/svg" viewBox="-4.81 -78.8 598.825 104.8"><title>Polygraph</title><path style="fill: var(--pen)" d="M0.114 -48.241Q2.495 -58.955 5.405 -63.843Q10.004 -71.569 18.172 -71.569Q23.047 -71.569 27.697 -65.984Q29.854 -63.393 34.025 -56.694Q42.43 -43.194 45.895 -43.194Q49.82 -43.194 58.134 -46.828Q69.969 -52 77.858 -52H122.215Q124.204 -52 125.609 -50.594Q127.015 -49.188 127.015 -47.2Q127.015 -45.212 125.609 -43.806Q124.204 -42.4 122.215 -42.4H77.858Q71.975 -42.4 61.978 -38.031Q51.826 -33.594 45.895 -33.594Q39.649 -33.594 33.787 -40.266Q30.896 -43.555 25.875 -51.62Q19.432 -61.969 18.172 -61.969Q15.461 -61.969 13.654 -58.933Q11.532 -55.368 9.486 -46.159Q9.054 -44.218 7.377 -43.15Q5.7 -42.083 3.759 -42.514Q1.818 -42.946 0.75 -44.623Q-0.317 -46.3 0.114 -48.241Z"/><path style="fill: var(--ink)" d="M0.114 -5.841Q2.495 -16.555 5.405 -21.443Q10.004 -29.169 18.172 -29.169Q23.047 -29.169 27.697 -23.584Q29.854 -20.993 34.025 -14.294Q42.43 -0.794 45.895 -0.794Q49.82 -0.794 58.134 -4.428Q69.969 -9.6 77.858 -9.6H122.215Q124.204 -9.6 125.609 -8.194Q127.015 -6.788 127.015 -4.8Q127.015 -2.812 125.609 -1.406Q124.204 0 122.215 0H77.858Q71.975 0 61.978 4.369Q51.826 8.806 45.895 8.806Q39.649 8.806 33.787 2.134Q30.896 -1.156 25.875 -9.22Q19.432 -19.569 18.172 -19.569Q15.461 -19.569 13.654 -16.533Q11.532 -12.968 9.486 -3.759Q9.054 -1.818 7.377 -0.75Q5.7 0.317 3.759 -0.114Q1.818 -0.546 0.75 -2.223Q-0.317 -3.9 0.114 -5.841Z"/><path style="fill: var(--ink)" d="M157.02 20V-52H167.92V-43.4H168.42Q170.02 -48.1 173.92 -50.65Q177.82 -53.2 183.02 -53.2Q189.62 -53.2 194.22 -49.95Q198.82 -46.7 201.27 -40.65Q203.72 -34.6 203.72 -26Q203.72 -17.5 201.27 -11.4Q198.82 -5.3 194.22 -2.05Q189.62 1.2 183.02 1.2Q177.82 1.2 174.02 -1.4Q170.22 -4 168.42 -8.6H167.92V20ZM179.72 -8Q185.42 -8 188.82 -11.75Q192.22 -15.5 192.22 -21.5V-30.5Q192.22 -36.5 188.82 -40.2Q185.42 -43.9 179.72 -43.9Q176.42 -43.9 173.77 -42.8Q171.12 -41.7 169.52 -39.7Q167.92 -37.7 167.92 -35V-17.4Q167.92 -14.4 169.52 -12.35Q171.12 -10.3 173.77 -9.15Q176.42 -8 179.72 -8Z M235.52 1.2Q228.22 1.2 222.87 -2.15Q217.52 -5.5 214.57 -11.6Q211.62 -17.7 211.62 -26Q211.62 -34.3 214.57 -40.4Q217.52 -46.5 222.87 -49.85Q228.22 -53.2 235.52 -53.2Q242.72 -53.2 248.07 -49.85Q253.42 -46.5 256.37 -40.4Q259.32 -34.3 259.32 -26Q259.32 -17.7 256.37 -11.6Q253.42 -5.5 248.07 -2.15Q242.72 1.2 235.52 1.2ZM235.52 -7.9Q241.12 -7.9 244.47 -11.35Q247.82 -14.8 247.82 -21.6V-30.4Q247.82 -37.2 244.47 -40.65Q241.12 -44.1 235.52 -44.1Q230.02 -44.1 226.57 -40.65Q223.12 -37.2 223.12 -30.4V-21.6Q223.12 -14.8 226.57 -11.35Q230.02 -7.9 235.52 -7.9Z M288.52 0H281.62Q276.02 0 273.22 -2.95Q270.42 -5.9 270.42 -10.9V-74H281.32V-8.9H288.52Z M318.62 -21.4 329.02 -52H339.52L317.62 10.3Q316.42 13.8 314.77 15.95Q313.12 18.1 310.57 19.05Q308.02 20 303.92 20H297.62V11.1H306.42L309.42 2.3L290.52 -52H301.42L311.82 -21.4L314.82 -10.1H315.32Z M390.62 4.9Q390.62 10.3 387.87 13.95Q385.12 17.6 379.32 19.4Q373.52 21.2 364.12 21.2Q355.72 21.2 350.47 19.7Q345.22 18.2 342.87 15.4Q340.52 12.6 340.52 8.7Q340.52 4.4 342.87 1.95Q345.22 -0.5 349.42 -1.3V-2.4Q346.52 -3.3 345.02 -5.4Q343.52 -7.5 343.52 -10.4Q343.52 -14.4 346.27 -16.55Q349.02 -18.7 352.82 -19.6V-20Q348.12 -22.2 345.67 -26.2Q343.22 -30.2 343.22 -35.4Q343.22 -40.7 345.67 -44.7Q348.12 -48.7 352.77 -50.95Q357.42 -53.2 363.92 -53.2Q366.62 -53.2 368.97 -52.8Q371.32 -52.4 373.42 -51.6V-53Q373.42 -56.5 375.12 -58.4Q376.82 -60.3 380.22 -60.3H388.12V-51.6H377.62V-49.5Q381.12 -47.1 382.97 -43.5Q384.82 -39.9 384.82 -35.4Q384.82 -30.2 382.37 -26.2Q379.92 -22.2 375.27 -20Q370.62 -17.8 364.02 -17.8Q362.12 -17.8 360.37 -18Q358.62 -18.2 357.22 -18.6Q355.32 -17.9 353.82 -16.65Q352.32 -15.4 352.32 -13.4Q352.32 -11.3 354.17 -10.4Q356.02 -9.5 359.52 -9.5H372.32Q381.92 -9.5 386.27 -5.7Q390.62 -1.9 390.62 4.9ZM380.42 6.1Q380.42 3.3 378.27 1.75Q376.12 0.2 370.82 0.2H353.22Q351.42 1.2 350.57 2.75Q349.72 4.3 349.72 6.2Q349.72 9.3 352.22 11.3Q354.72 13.3 360.82 13.3H367.62Q374.02 13.3 377.22 11.5Q380.42 9.7 380.42 6.1ZM364.02 -25.6Q368.82 -25.6 371.47 -27.8Q374.12 -30 374.12 -34.4V-36.5Q374.12 -40.9 371.47 -43.1Q368.82 -45.3 364.02 -45.3Q359.22 -45.3 356.57 -43.1Q353.92 -40.9 353.92 -36.5V-34.4Q353.92 -30 356.57 -27.8Q359.22 -25.6 364.02 -25.6Z M408.62 0H397.72V-52H408.62V-41.7H409.12Q409.92 -44.3 411.67 -46.65Q413.42 -49 416.32 -50.5Q419.22 -52 423.42 -52H426.32V-41.5H422.02Q417.72 -41.5 414.72 -40.5Q411.72 -39.5 410.17 -37.7Q408.62 -35.9 408.62 -33.2Z M478.42 0H472.32Q469.32 0 467.17 -1.35Q465.02 -2.7 463.92 -5.2Q463.22 -6.8 463.02 -8.7H462.42Q460.92 -3.9 456.92 -1.35Q452.92 1.2 447.22 1.2Q439.22 1.2 434.82 -3Q430.42 -7.2 430.42 -14.3Q430.42 -19.5 432.97 -22.95Q435.52 -26.4 440.42 -28.15Q445.32 -29.9 452.62 -29.9H462.02V-34.3Q462.02 -39 459.42 -41.65Q456.82 -44.3 451.32 -44.3Q446.82 -44.3 443.87 -42.25Q440.92 -40.2 438.92 -37.2L432.42 -43.1Q435.02 -47.5 439.77 -50.35Q444.52 -53.2 452.02 -53.2Q462.02 -53.2 467.47 -48.45Q472.92 -43.7 472.92 -35V-8.9H478.42ZM462.02 -22.9H452.82Q447.12 -22.9 444.32 -21.1Q441.52 -19.3 441.52 -15.9V-14.1Q441.52 -10.7 443.92 -8.9Q446.32 -7.1 450.32 -7.1Q453.72 -7.1 456.32 -8.1Q458.92 -9.1 460.47 -11Q462.02 -12.9 462.02 -15.4Z M488.12 20V-52H499.02V-43.4H499.52Q501.12 -48.1 505.02 -50.65Q508.92 -53.2 514.12 -53.2Q520.72 -53.2 525.32 -49.95Q529.92 -46.7 532.37 -40.65Q534.82 -34.6 534.82 -26Q534.82 -17.5 532.37 -11.4Q529.92 -5.3 525.32 -2.05Q520.72 1.2 514.12 1.2Q508.92 1.2 505.12 -1.4Q501.32 -4 499.52 -8.6H499.02V20ZM510.82 -8Q516.52 -8 519.92 -11.75Q523.32 -15.5 523.32 -21.5V-30.5Q523.32 -36.5 519.92 -40.2Q516.52 -43.9 510.82 -43.9Q507.52 -43.9 504.87 -42.8Q502.22 -41.7 500.62 -39.7Q499.02 -37.7 499.02 -35V-17.4Q499.02 -14.4 500.62 -12.35Q502.22 -10.3 504.87 -9.15Q507.52 -8 510.82 -8Z M546.32 0V-74H557.22V-43.4H557.72Q559.42 -47.6 562.87 -50.4Q566.32 -53.2 572.32 -53.2Q580.32 -53.2 584.77 -47.9Q589.22 -42.6 589.22 -33V0H578.32V-31.7Q578.32 -37.8 575.97 -40.85Q573.62 -43.9 568.52 -43.9Q565.62 -43.9 563.07 -42.95Q560.52 -42 558.87 -40Q557.22 -38 557.22 -35V0Z"/></svg>
+</a>
+<div class="eyebrow">Polygraph · Vysvětlujeme</div>
+<h1>Blender ukazuje 8, Unity 24. Jak je to možné?</h1>
+<p class="lede">Přidejte výchozí krychli a statistiky Blenderu ukážou 8 vrcholů. Importujte ji do Unity, Unrealu, Godotu nebo libovolného prohlížeče glTF a najednou jich je 24. Nic se nerozbilo – každý prostě počítá něco jiného.</p>
+<div class="meta"><span>Aktualizováno <b>30. listopadu 2026</b></span><span>Unity, Unreal, Godot a glTF</span><span>Asi 6 minut čtení</span><details class="langs"><summary title="Tato stránka v dalších jazycích" aria-label="Tato stránka v dalších jazycích: Čeština"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.4 3.4 3.4 14.6 0 18M12 3c-3.4 3.4-3.4 14.6 0 18"/></svg>Čeština</summary><ul><li><a href="https://duckinitiative.com/polygraph/id/vertex-count/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><b lang="cs" aria-current="page">Čeština</b></li><li><a href="https://duckinitiative.com/polygraph/de/vertex-count/" hreflang="de" lang="de">Deutsch</a></li><li><a href="https://duckinitiative.com/polygraph/vertex-count/" hreflang="en" lang="en">English</a></li><li><a href="https://duckinitiative.com/polygraph/es/vertex-count/" hreflang="es" lang="es">Español</a></li><li><a href="https://duckinitiative.com/polygraph/fr/vertex-count/" hreflang="fr" lang="fr">Français</a></li><li><a href="https://duckinitiative.com/polygraph/it/vertex-count/" hreflang="it" lang="it">Italiano</a></li><li><a href="https://duckinitiative.com/polygraph/nl/vertex-count/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="https://duckinitiative.com/polygraph/pl/vertex-count/" hreflang="pl" lang="pl">Polski</a></li><li><a href="https://duckinitiative.com/polygraph/pt-BR/vertex-count/" hreflang="pt-BR" lang="pt-BR">Português</a></li><li><a href="https://duckinitiative.com/polygraph/vi/vertex-count/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="https://duckinitiative.com/polygraph/tr/vertex-count/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="https://duckinitiative.com/polygraph/ru/vertex-count/" hreflang="ru" lang="ru">Русский</a></li><li><a href="https://duckinitiative.com/polygraph/uk/vertex-count/" hreflang="uk" lang="uk">Українська</a></li><li><a href="https://duckinitiative.com/polygraph/ja/vertex-count/" hreflang="ja" lang="ja">日本語</a></li><li><a href="https://duckinitiative.com/polygraph/ko/vertex-count/" hreflang="ko" lang="ko">한국어</a></li><li><a href="https://duckinitiative.com/polygraph/zh-Hans/vertex-count/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="https://duckinitiative.com/polygraph/zh-Hant/vertex-count/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li></ul></details></div>
+<div class="kit"><a class="btn" href="https://waddlebyduck.gumroad.com/l/polygraph-free">Stáhnout Polygraph Free</a><span class="note"><a href="/polygraph/">Polygraph</a>, náš doplněk pro Blender, ukáže přímo v Blenderu, kolik vrcholů dostane Unity, Unreal nebo glTF. Zvládne to každá edice, včetně Free.</span></div>
+<svg class="trace" viewBox="0 0 520 40" aria-hidden="true" preserveAspectRatio="none">
+<line x1="0" y1="17" x2="520" y2="17" stroke="var(--near)" stroke-width="1.5" stroke-dasharray="6 5"/>
+<polyline fill="none" stroke="var(--pen)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+ points="0,34 40,31 80,24 105,17"/>
+<polyline fill="none" stroke="var(--over)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+ points="105,17 125,9 165,5 205,8 240,6 275,13 286,17"/>
+<polyline fill="none" stroke="var(--pen)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+ points="286,17 320,23 365,27 420,29 470,30 520,30"/>
+</svg>
+</div></div>
+<div class="wrap">
+<nav class="index" aria-label="Obsah"><div class="eyebrow">Obsah</div><ol><li><a href="#short">Ve zkratce</a></li><li><a href="#cube">Krychle</a></li><li><a href="#causes">Co vrchol rozdělí</a></li><li><a href="#sphere">Kam až to zajde</a></li><li><a href="#matters">Proč na tom záleží</a></li><li><a href="#fewer">Méně rozdělení</a></li><li><a href="#check">Ověření v Blenderu</a></li></ol></nav>
+<main id="main">
+<section id="short"><h2><span class="no" aria-hidden="true">01</span>Ve zkratce</h2>
+
+<p>Pro Blender je vrchol bod v prostoru. Normály, UV souřadnice a barvy patří k rohům stěn, takže jeden vrchol může mít pro každou sousední stěnu jinou hodnotu.</p>
+<p>Herní engine to takhle ukládat neumí. Pro grafickou kartu je vrchol pozice spolu s normálou, UV souřadnicí pro každou UV mapu, barvou a – pokud používáte normal mapy – i tečným vektorem. Když stěny kolem jednoho bodu potřebují různé hodnoty, musí engine pro každou z nich vytvořit samostatný vrchol.</p>
+<p>Trojúhelníků se to netýká: krychle jich má 12 v Blenderu a stejně tak 12 v enginu. Roste jen počet vrcholů.</p>
+
+</section><section id="cube"><h2><span class="no" aria-hidden="true">02</span>Krychle roh po rohu</h2>
+
+<p>Každý roh krychle se dotýká tří stěn. Stěny jsou rovné a míří do tří různých směrů, takže roh potřebuje tři normály a engine ho uloží třikrát. Osm rohů krát tři vrcholy: 24.</p>
+<figure><img src="/polygraph/cs/vertex-count/why-counts-differ.jpg" alt="Schéma: krychle s 8 vrcholy v Blenderu a tatáž krychle v enginu s rozestoupenými stěnami – na každé ze 6 stěn 4 vrcholy" width="1200" height="600" loading="lazy" decoding="async"><figcaption>Jedna pozice, tři stěny, tři vrcholy. UV švy rozdělují vrcholy úplně stejně.</figcaption></figure>
+<p>Krychli by rozdělila i samotná UV mapa. Výchozí krychle je rozložená do tvaru kříže a většina rohů se na něm objeví na víc než jednom místě. I když zapnete Shade Smooth, aby se normály shodovaly, samotná UV mapa zvedne počet z 8 na 14. U ploché krychle se obě příčiny překrývají, proto Polygraph, náš doplněk pro Blender, rozdíl rozepíše na 10 kvůli tvrdým hranám a 6 kvůli UV mapě.</p>
+
+</section><section id="causes"><h2><span class="no" aria-hidden="true">03</span>Co vrchol rozdělí</h2>
+
+<p>Krychle ukazuje dvě hlavní příčiny. Tady je kompletní seznam – a ne každý engine s nimi zachází stejně.</p>
+<dl class="panels">
+<dt>Tvrdé hrany</dt><dd>Ploché stínování, hrany označené jako Sharp a hrany nad úhlem nastaveným ve Smooth by Angle (před Blenderem 4.1 Auto Smooth). Stěny na obou stranách si drží vlastní normály, takže se rozdělí každý vrchol podél hrany.</dd>
+<dt>UV švy</dt><dd>Vrchol na švu má na každém ostrově vlastní UV souřadnici a engine pro každou z nich potřebuje samostatný vrchol. Počítá se každá UV mapa, nejen ta, kterou texturujete, takže druhá mapa pro lightmapy může přidat vlastní rozdělení.</dd>
+<dt>Barvy</dt><dd>Atribut barvy namalovaný na rozích stěn rozdělí vrchol všude, kde se jeho hodnota na hraně mění, úplně stejně jako UV souřadnice. Platí to, pokud se atribut exportuje spolu se sítí.</dd>
+<dt>Zrcadlené UV</dt><dd>Unity a Unreal počítají pro normal mapy tečné vektory. Kde je UV ostrov zrcadlený, tečný vektor se otočí a vrcholy na ose zrcadlení se rozdělí. Exportér glTF v Blenderu tečné vektory nezapisuje, pokud si o ně neřeknete, takže glTF se to netýká.</dd>
+<dt>Hranice materiálů</dt><dd>Exportér glTF v Blenderu zapisuje pro každý materiál samostatný primitiv, takže vrcholy na hranici dvou materiálů se zapíší dvakrát. Unity a Unreal vedou jeden seznam vrcholů pro všechny materiály sítě a tady nic nerozdělují.</dd>
+<dt>Nesloučené duplicity</dt><dd>Unity a Unreal svaří vrcholy, které leží na stejném místě a ve všem ostatním se shodují. glTF převezme vrcholy z Blenderu tak, jak jsou, takže nesloučené duplicity v souboru zůstanou.</dd>
+</dl>
+
+</section><section id="sphere"><h2><span class="no" aria-hidden="true">04</span>Kam až to může zajít</h2>
+
+<p>Vezměte UV Sphere z Blenderu s výchozím nastavením: 32 segmentů a 16 prstenců. Statistiky ukážou 482 vrcholů.</p>
+<ul class="short">
+<li><b>Shade Flat: 1984 v glTF.</b> Žádné dvě stěny nesdílejí normálu, takže každý roh stěny se stane vrcholem: 4 na každý quad a 3 na každý trojúhelník kolem pólů.</li>
+<li><b>Shade Smooth: 559 v glTF.</b> Normály se teď shodují. Zbývá UV šev od pólu k pólu, který přidá 15, a oba póly: každý vrchol na pólu se setká s 32 různými UV souřadnicemi, takže každý přidá 31.</li>
+</ul>
+<p>Ploché stínování je nejhorší případ: každý roh každé stěny se stane samostatným vrcholem. U uzavřené sítě z quadů to vychází zhruba na čtyřnásobek čísla z Blenderu, u triangulované zhruba na šestinásobek. Odtud se berou vlákna na fórech o tom, jak se počet vrcholů při exportu ztrojnásobil. Většina skutečných modelů skončí někde mezi, podle toho, kolik mají tvrdých hran a švů.</p>
+
+</section><section id="matters"><h2><span class="no" aria-hidden="true">05</span>Proč rozhoduje číslo z enginu</h2>
+
+<p>Paměť i zpracování vrcholů na grafické kartě se řídí číslem z enginu, ne z Blenderu. Některé platformy navíc udávají limity přímo ve vrcholech:</p>
+<ul class="short">
+<li>Síť s 16bitovými indexy pojme nejvýš 65 535 vrcholů. Příručka k výkonu pro Android doporučuje zůstat pod touto hranicí; nad ní síť potřebuje 32bitové indexy.</li>
+<li>Second Life přijme až 65 536 vrcholů na jeden model.</li>
+<li>Validátor UEFN ve Fortnite varuje, jakmile síť překročí 30 000 vrcholů.</li>
+</ul>
+<p>Podle statistik Blenderu může být síť pod všemi třemi limity s velkou rezervou, a v enginu je přesto překročit. Většina rozpočtů se udává v trojúhelnících, které se shodují, takže kontrolujte obě čísla. Limity i s jejich zdroji najdete na stránce <a href="/polygraph/cs/budgets/">Polygonové rozpočty podle platforem</a>.</p>
+
+</section><section id="fewer"><h2><span class="no" aria-hidden="true">06</span>Méně rozdělení, stejný vzhled</h2>
+
+<ul class="short">
+<li><b>Veďte UV švy po tvrdých hranách.</b> Vrchol se tam kvůli normále rozdělí tak jako tak, takže šev na stejné hraně už nic navíc nestojí.</li>
+<li><b>Tvrdé hrany jen tam, kde mají být.</b> Použijte Shade Smooth nebo Smooth by Angle a jako Sharp označte jen hrany, které mají působit ostře.</li>
+<li><b>Hledejte rovnováhu mezi švy a deformací.</b> Méně, ale větších UV ostrovů znamená méně rozdělení, zato větší zkreslení textury.</li>
+<li><b>Odstraňte, co hra nevyužije.</b> UV pro lightmapy s vlastními švy nebo atribut barvy namalovaný jen jako maska přidávají rozdělení, která engine zbytečně tahá s sebou.</li>
+<li><b>U glTF slučte duplicitní vrcholy a hlídejte materiály.</b> V glTF zůstanou duplicity duplicitami a každá hranice mezi materiály na síti se zapíše dvakrát.</li>
+</ul>
+
+</section><section id="check"><h2><span class="no" aria-hidden="true">07</span>Jak to ověřit v Blenderu</h2>
+
+<p>Překryv statistik v Blenderu (ve 3D Viewport: Overlays a pak Statistics) ukazuje vrcholy a trojúhelníky. Počet trojúhelníků je přesně to, co dostane engine. Počet vrcholů ale počítá pozice, ne vrcholy enginu.</p>
+<p>Polygraph počítá stejně jako jednotlivé importéry. Nahoře v panelu zvolte glTF, Unity nebo Unreal Engine a všechna čísla se přepočítají pro tento cíl. Panel Active Object rozepisuje, kolik přidává každá příčina, takže vidíte, kolik vás stojí který šev nebo tvrdá hrana. Počty pro enginy jsou v každé edici, včetně Free.</p>
+<figure><img src="/polygraph/press/thumbs/polygraph-cube-8-vs-24.jpg" alt="Blender s výchozí krychlí. Překryv statistik ukazuje 8 vrcholů a 12 trojúhelníků. Panel Polygraph ukazuje 24 vrcholů v glTF: 10 kvůli tvrdým hranám a 6 kvůli UV mapě." width="1200" height="675" loading="lazy" decoding="async"><figcaption>Statistiky Blenderu ukazují 8. Polygraph ukazuje, že glTF dostane 24: <b>10 kvůli tvrdým hranám, 6 kvůli UV mapě</b>.</figcaption></figure>
+<p>Bez doplňku musíte model vyexportovat, naimportovat do enginu a číslo si přečíst tam: Unity ho ukazuje v náhledu sítě v Inspectoru, Unreal ve Static Mesh Editoru.</p>
+<p>Jak Polygraph napodobuje jednotlivé importéry, vysvětluje sekce <a href="/polygraph/#engine-counts">Engine counts</a> v průvodci, a soubory ke stažení najdete v sekci <a href="/polygraph/#editions">Edice</a> (obojí anglicky).</p>
+<div class="where"><a class="btn" href="https://waddlebyduck.gumroad.com/l/polygraph-free">Stáhnout Polygraph Free</a><a class="btn" href="https://waddlebyduck.gumroad.com/l/polygraph">Koupit Polygraph Pro</a><a class="btn" href="/polygraph/">O Polygraph</a></div>
+<form class="news" action="https://buttondown.com/api/emails/embed-subscribe/duckinitiative" method="post">
+<label for="news-email">Pošlete mi e-mail, až vyjde nová verze Polygraph</label>
+<div class="row"><input type="email" id="news-email" name="email" required autocomplete="email" spellcheck="false" placeholder="you@example.com"><input type="hidden" name="embed" value="1"><input type="hidden" name="utm_source" value="duckinitiative.com"><input type="hidden" name="utm_medium" value="website"><input type="hidden" name="utm_campaign" value="vertex-count-cs"><button class="btn" type="submit">Odebírat</button></div>
+<p class="fine">Jen nové verze a změny limitů platforem, několikrát do roka, anglicky. Každý e-mail obsahuje odkaz na odhlášení. <a href="/index.html#privacy">Co se děje s vaší adresou</a></p>
+</form>
+
+</section>
+</main>
+</div>
+<footer><div class="in"><nav class="links" aria-label="Web"><a href="/polygraph/">Průvodce</a><a href="/polygraph/license/">Licence</a><a href="/polygraph/refunds/">Vrácení peněz</a><a href="/polygraph/press/">Pro média</a><a href="mailto:support@duckinitiative.com">support@duckinitiative.com</a></nav>
+<p>Polygraph vyvíjí Waddle by Duck Initiative. Blender je ochranná známka Blender Foundation; Polygraph není dílem Blender Foundation ani s ní není nijak spojen.</p>
+<nav class="links site" aria-label="Duck Initiative"><a href="/index.html">Duck Initiative</a><a href="/waddle.html">Obchod Waddle</a><a href="/addons.html">Všechny doplňky</a></nav>
+<nav class="links site" aria-label="Sledujte Duck Initiative"><a href="https://www.instagram.com/duckinitiative/">Instagram</a><a href="https://www.threads.com/@duckinitiative">Threads</a><a href="https://www.tiktok.com/@duckinitiative">TikTok</a><a href="https://x.com/duck_initiative">X</a><a href="https://bsky.app/profile/duckinitiative.com">Bluesky</a><a href="https://vimeo.com/duckinitiative">Vimeo</a></nav>
+</div></footer>
+<script src="/polygraph/pg.js"></script>
+</body>
+</html>
