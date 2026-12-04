@@ -45,7 +45,7 @@
 <div class="eyebrow">Error library · VRChat SDK</div>
 <h1>This avatar has too many triangles</h1>
 <p class="lede">The VRChat SDK shows this when an avatar goes past 70,000 triangles for PC, or 20,000 for Android and iOS. The count is often higher than Blender shows, because the FBX carries hidden objects too. What counts, and how to get under the limit, tested in Blender 4.2 LTS and 5.3.</p>
-<div class="meta"><span>Updated <b>December 4, 2026</b></span><span>Checked in Blender 4.2 LTS and 5.3, VRChat SDK 3.10</span><span>About 5 minutes</span></div>
+<div class="meta"><span>Updated <b>December 4, 2026</b></span><span>Checked in Blender 4.2 LTS and 5.3, VRChat SDK 3.10, Unity 6000.3</span><span>About 5 minutes</span></div>
 <div class="kit"><a class="btn" href="https://waddlebyduck.gumroad.com/l/polygraph-free">Get Polygraph Free</a><span class="note"><a href="../../">Polygraph</a>, our Blender add-on, counts the triangles before you export and gives a verdict against a budget. Every edition does, Free included.</span></div>
 <svg class="trace" viewBox="0 0 520 40" aria-hidden="true" preserveAspectRatio="none">
 <line x1="0" y1="17" x2="520" y2="17" stroke="var(--near)" stroke-width="1.5" stroke-dasharray="6 5"/>
@@ -89,7 +89,7 @@
 <li><b>Objects disabled in viewports</b>, the monitor icon in the Outliner, are exported too.</li>
 <li><b>Collections excluded from the view layer</b>, unticked in the Outliner, are left out.</li>
 </ul>
-<p>We tested it with a body, a spare jacket hidden with H, a spare hat disabled in viewports and a pair of wings in an excluded collection. Blender showed 3,968 triangles. The FBX had 5,372, over a third more, in Blender 4.2 and 5.3 alike: the jacket and the hat went along, the wings stayed behind. On a real avatar, every spare outfit left in the file adds its whole mesh.</p>
+<p>We tested it with a body, a spare jacket hidden with H, a spare hat disabled in viewports and a pair of wings in an excluded collection. Blender showed 3,968 triangles. The FBX had 5,372, over a third more, in Blender 4.2 and 5.3 alike: the jacket and the hat went along, the wings stayed behind. Unity 6000.3, where the SDK builds the avatar, loaded all 5,372 from that file. The hat came in with its renderer switched off, so it doesn't show, but it's on the avatar, and VRChat counts disabled parts too. On a real avatar, every spare outfit left in the file adds its whole mesh.</p>
 <p>The render level of a Subdivision Surface modifier doesn't come into it. The exporter writes what the viewport shows: with Levels Viewport at 1 and Render at 2, Blender's defaults, the FBX had the 3,968 triangles of the viewport level, not the 15,360 of the render level.</p>
 
 </section><section id="fix"><h2><span class="no" aria-hidden="true">04</span>Three fixes</h2>
@@ -119,7 +119,7 @@
 
 </section><section id="related"><h2><span class="no" aria-hidden="true">06</span>Related errors</h2>
 
-<ul class="short"><li><a href="../vrchat-this-avatar-will-be-blocked-by-default-due-to-performance/">This avatar will be blocked by default due to performance</a> <span class="muted">VRChat SDK</span></li><li><a href="../modifier-cannot-be-applied-to-a-mesh-with-shape-keys/">Modifier cannot be applied to a mesh with shape keys</a> <span class="muted">Blender</span></li><li><a href="../could-not-calculate-tangents-please-try-to-triangulate-the-mesh-first/">Could not calculate tangents. Please try to triangulate the mesh first.</a> <span class="muted">Blender glTF exporter</span></li><li><a href="../">Every error in the library</a></li></ul>
+<ul class="short"><li><a href="../vrchat-this-avatar-will-be-blocked-by-default-due-to-performance/">This avatar will be blocked by default due to performance</a> <span class="muted">VRChat SDK</span></li><li><a href="../modifier-cannot-be-applied-to-a-mesh-with-shape-keys/">Modifier cannot be applied to a mesh with shape keys</a> <span class="muted">Blender</span></li><li><a href="../roblox-studio-number-of-triangles-is-greater-than-20000/">The number of triangles is greater than 20,000</a> <span class="muted">Roblox</span></li><li><a href="../could-not-calculate-tangents-please-try-to-triangulate-the-mesh-first/">Could not calculate tangents. Please try to triangulate the mesh first.</a> <span class="muted">Blender glTF exporter</span></li><li><a href="../">Every error in the library</a></li></ul>
 
 </section>
 </main>
