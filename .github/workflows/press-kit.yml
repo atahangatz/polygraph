@@ -1,0 +1,61 @@
+name: Press kit
+
+# Puts the files in press/kit into the press kit release: the text replaces
+# polygraph-press-text.txt inside the zip, and each image replaces the image of
+# the same name, inside the zip and as a download of its own. Everything else in
+# the zip stays as it is.
+# Run it by hand (Actions > Press kit > Run workflow) after changing press/kit.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  kit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Rebuild the zip and replace the downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: press-kit-1.0
+          ZIP: polygraph-press-kit-1.0.zip
+        run: |
+          mkdir -p "$RUNNER_TEMP/kit" "$RUNNER_TEMP/out"
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "$ZIP" -D "$RUNNER_TEMP/kit"
+          python3 - <<'PY'
+          import os, time, zipfile
+
+          src = os.path.join(os.environ["RUNNER_TEMP"], "kit", os.environ["ZIP"])
+          dst = os.path.join(os.environ["RUNNER_TEMP"], "out", os.environ["ZIP"])
+          new = {name: open(os.path.join("press/kit", name), "rb").read() for name in os.listdir("press/kit")}
+          now = time.gmtime()[:6]
+
+          replaced = []
+          with zipfile.ZipFile(src) as z, zipfile.ZipFile(dst, "w") as out:
+              for info in z.infolist():
+                  base = info.filename.rsplit("/", 1)[-1]
+                  data = new.get(base)
+                  if data is None:
+                      out.writestr(info, z.read(info))
+                      continue
+                  item = zipfile.ZipInfo(info.filename, date_time=now)
+                  item.compress_type = info.compress_type
+                  item.external_attr = info.external_attr
+                  out.writestr(item, data)
+                  replaced.append(base)
+          missing = sorted(set(new) - set(replaced))
+          if missing:
+              raise SystemExit("Not in the zip: " + ", ".join(missing))
+          with zipfile.ZipFile(dst) as z:
+              assert z.testzip() is None
+          print("Replaced:", ", ".join(sorted(replaced)))
+          PY
+          gh release upload "$TAG" -R "$GITHUB_REPOSITORY" --clobber "$RUNNER_TEMP/out/$ZIP"
+          for f in press/kit/*.jpg press/kit/*.png; do
+            [ -e "$f" ] && gh release upload "$TAG" -R "$GITHUB_REPOSITORY" --clobber "$f"
+          done
+          true

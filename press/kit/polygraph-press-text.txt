@@ -1,0 +1,105 @@
+POLYGRAPH PRESS KIT
+duckinitiative.com/polygraph/press
+
+
+IN ONE LINE
+
+Polygraph is a Blender add-on that shows the vertex count your game engine
+will really get, checks it against a real platform budget, and tells you what
+to cut first.
+
+
+IN A PARAGRAPH
+
+Blender counts the vertices it stores. Unity, Unreal and glTF count them after
+splitting every UV seam and sharp edge, so a model can reach the engine
+several times heavier than Blender said. The default cube is 8 vertices in
+Blender and 24 in any engine. Polygraph counts the way each engine imports,
+live in the sidebar, and judges the scene against budgets taken from Meta,
+VRChat, Roblox, Apple, Epic and others. When a scene is over, it lists the
+changes that would save the most, largest first.
+
+
+FACTS
+
+Name:          Polygraph
+What it is:    An add-on (extension) for Blender
+Made by:       Waddle by Duck Initiative
+Release:       Free on Blender Extensions since December 1, 2026. Pro and
+               Studio on December 8, 2026. 2.0 on January 12, 2027, free
+               for everyone who owns 1.x
+Runs on:       Blender 4.2 and later, on Windows, macOS and Linux
+Counts for:    glTF (Godot, three.js and other web loaders), Unity, and
+               Unreal Engine with Nanite off
+Editions:      Free; Pro for one person, $19; Studio for a team of five,
+               $249, or ten, $494. Pro and the five-person Studio go to $25
+               and $329 on January 12, 2027
+Where:         Free on extensions.blender.org and Gumroad. Pro and Studio on
+               Gumroad and Superhive
+Budgets:       32 in Pro and Studio, 5 in Free. 26 of them cite the page
+               their limits come from
+Mesh checks:   26, in every edition
+Licence:       GPL-3.0-or-later in every edition, so any edition can be used
+               for paid work
+Needs:         Nothing else. No account, no licence key, and it works offline
+Website:       duckinitiative.com/polygraph
+Press contact: hello@duckinitiative.com
+
+
+WHAT IT DOES
+
+- The vertex count glTF, Unity and Unreal will really load, live in the
+  sidebar and in the viewport, with what each UV seam and sharp edge adds.
+- A verdict against a real budget: Meta Quest, every VRChat rank, Roblox,
+  Fortnite UEFN, visionOS, Second Life, The Sims 4 and more, or limits you
+  type in.
+- Where to Cut: the changes that would save the most, each with its cause and
+  what it saves.
+- What If, in Pro: assume a cut, a lower LOD or a triangle cap before touching
+  a mesh, and see the verdict move.
+- The player's view, in Pro: judge only what the camera sees, and see a model
+  at the size the player will.
+- 26 mesh checks, marked on the object and selectable in Edit Mode.
+- Reports to hand over: HTML in every edition, with JSON, CSV and Markdown in
+  Pro.
+- In Studio, the same check on a build server from the command line, with
+  JUnit results for CI.
+
+
+WHO MAKES IT
+
+Waddle is the label Duck Initiative puts its Blender add-ons out under.
+Polygraph is the first of them. It exists because the vertex count Blender
+shows and the one a game engine loads are often far apart, and Blender doesn't
+say so.
+
+
+REVIEW COPIES
+
+If you write about Blender or make videos about it, we'll send you Pro or
+Studio for free. Write to hello@duckinitiative.com with a link to your channel
+or site.
+
+
+IN THIS ZIP
+
+images/        the store images, 2400 x 1200 JPG, each with a line of its own
+screenshots/   whole Blender 5.3 windows, 2560 x 1440 PNG, no labels added
+clips/         eleven feature clips, 1280 x 720 MP4 loops (GIFs and the
+               trailer are separate downloads on the press page)
+logos/         the Polygraph logo, stacked logo and mark as SVG and PNG,
+               the app icon, the usage sheet and the studio logo
+
+
+CREDITS AND USE
+
+Most images show Gold by Blender Studio. Please credit it as: Scene: Gold,
+Blender Studio, CC-BY 4.0.
+
+You're welcome to use the name, the logo, the images, the clips and this text
+to talk about Polygraph in reviews, tutorials, videos and articles. Please
+don't use them as the name or logo of your own product, or in a way that
+suggests we made or endorse something we didn't.
+
+Blender is a trademark of the Blender Foundation. Polygraph is not made by or
+affiliated with it.
