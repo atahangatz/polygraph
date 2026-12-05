@@ -69,6 +69,11 @@ pre code { background: none; border: 0; padding: 0; font-size: inherit; }
 .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; font: 500 14px/1.3 var(--mono); color: var(--ink-2); }
 .meta span { border: 2px solid var(--edge); padding: 8px 12px; background: rgba(10, 5, 46, .7); }
 .meta b { color: var(--yellow); font-weight: 600; }
+.said-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 1fr 1fr; gap: 22px; margin-top: 36px; }
+.said-row .tall { grid-column: 2; grid-row: 1 / span 2; }
+.said-row blockquote.said { display: flex; flex-direction: column; margin: 0; font-size: 17px; }
+.said-row blockquote.said p + p { margin-top: auto; padding-top: 16px; }
+.said-note { margin: 14px 0 0; font-size: 15.5px; color: var(--ink-2); }
 .trace { display: block; width: min(520px, 100%); height: 40px; margin-top: 34px; }
 .kit { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; }
 .kit .note { flex: 1 1 280px; max-width: 34em; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
@@ -241,7 +246,9 @@ footer p { margin: 0; max-width: 46rem; }
 }
 @media (max-width: 760px) {
   body { font-size: 17px; }
-  .loops, .grid, .editions { grid-template-columns: minmax(0, 1fr); }
+  .loops, .grid, .editions, .said-row { grid-template-columns: minmax(0, 1fr); }
+  .said-row { grid-template-rows: none; }
+  .said-row .tall { grid-column: auto; grid-row: auto; }
   .vbar-crumb { display: none; }
   .vbar-tabs { gap: 2px; }
   .vbar-tabs a { padding: 12px 8px; font-size: 12px; letter-spacing: .04em; }
