@@ -6,6 +6,9 @@
   function all(sel, root) { return Array.prototype.slice.call((root || doc).querySelectorAll(sel)); }
   function make(tag, cls, text) { var e = doc.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
+  /* the tape: scanlines and a slow tracking band over every page, as on the home page */
+  var fx = make('div', 'tape-fx'); fx.setAttribute('aria-hidden', 'true'); doc.body.appendChild(fx);
+
   /* Words this script writes into a page, for the translated copies under /polygraph/<lang>/.
      English is the default and stays as it was; {n} and {m} are numbers. */
   var WORDS = {
@@ -92,18 +95,14 @@
   }
 
   /* ---------- clips ----------
-     The short loops play, muted, while they are on screen, and each has its own pause button.
+     The short loops play, muted, while they are on screen, with nothing to stop them.
      For anyone who has asked for less motion nothing starts by itself: the poster shows, with controls. */
-  var loops = all('video.loop'), io = null, held = [];
+  var loops = all('video.loop'), io = null;
   function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
   loops.forEach(function (v, i) {
     var box = make('div', 'loopbox'); v.parentNode.insertBefore(box, v); box.appendChild(v);
     var cap = v.closest('figure') && v.closest('figure').querySelector('figcaption b');
     var name = cap ? cap.textContent.replace(/\.$/, '') : 'clip ' + (i + 1);
-    var b = make('button', 'loop-btn'); b.type = 'button'; box.appendChild(b);
-    function label() { var off = held[i] || v.paused; b.textContent = off ? '▶ PLAY' : '❚❚ PAUSE'; b.setAttribute('aria-label', (off ? say('play', 'Play the clip: ') : say('pause', 'Pause the clip: ')) + name); }
-    b.addEventListener('click', function () { if (v.paused) { held[i] = false; play(v); } else { held[i] = true; v.pause(); } label(); });
-    v.addEventListener('play', label); v.addEventListener('pause', label); label();
     v.setAttribute('aria-label', say('clip', 'Clip: ') + name);
     /* a click on the picture opens it full screen, to read the panel up close */
     v.addEventListener('click', function () {
@@ -113,6 +112,10 @@
       else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
     });
   });
+  /* leaving full screen never leaves a clip stopped */
+  function resume() { loops.forEach(function (v) { if (v.paused && !v.controls) { var r = v.getBoundingClientRect(); if (r.bottom > 0 && r.top < window.innerHeight) play(v); } }); }
+  doc.addEventListener('fullscreenchange', function () { if (!doc.fullscreenElement) setTimeout(resume, 60); });
+  loops.forEach(function (v) { v.addEventListener('webkitendfullscreen', function () { setTimeout(resume, 60); }); });
   function setup() {
     if (io) { io.disconnect(); io = null; }
     if (!loops.length) return;
@@ -121,8 +124,7 @@
     if (!('IntersectionObserver' in window)) return;
     io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        var i = loops.indexOf(e.target);
-        if (e.isIntersecting) { if (!held[i]) { e.target.preload = 'auto'; play(e.target); } } else e.target.pause();
+        if (e.isIntersecting) { e.target.preload = 'auto'; play(e.target); } else e.target.pause();
       });
     }, { threshold: 0.35 });
     loops.forEach(function (v) { io.observe(v); });

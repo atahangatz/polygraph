@@ -145,8 +145,6 @@ figcaption b { color: var(--ink); }
 .loopbox { position: relative; }
 .loopbox::before { content: "\25B6 LOOP"; position: absolute; left: 12px; top: 12px; z-index: 1; font: 600 12px/1 var(--mono); letter-spacing: .12em; color: var(--mint); text-shadow: 0 0 4px #000, 0 0 2px #000; pointer-events: none; }
 .loopbox video { cursor: zoom-in; }
-.loop-btn { position: absolute; right: 10px; bottom: 10px; z-index: 1; min-height: 40px; padding: 0 12px; font: 600 12px/1 var(--mono); letter-spacing: .08em; background: var(--deck); color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
-.loop-btn:hover { background: var(--yellow); color: var(--water); }
 .get { display: inline-block; margin: 8px 10px 0 0; padding: 6px 10px; border: 2px solid var(--edge); font: 500 13px/1.2 var(--mono); text-decoration: none; color: var(--ink); background: var(--sunk); }
 .get:hover { border-color: var(--yellow); }
 .get::before { content: "\2193  "; color: var(--pen); }
@@ -275,9 +273,16 @@ footer p { margin: 0; max-width: 46rem; }
 @media (forced-colors: active) { .btn, .tag, .index a[aria-current], .vbar-tabs a[aria-current] { border: 2px solid; } }
 @media print {
   body { background: #fff; color: #000; font-size: 11pt; }
-  .vbar, .vbars, .index, .skip, video, .loop-btn, .finder, .copy-btn, .news { display: none !important; }
+  .vbar, .vbars, .index, .skip, video, .tape-fx, .finder, .copy-btn, .news { display: none !important; }
   .wrap { display: block; padding: 0; }
   .masthead, footer, .tablewrap, pre, .aside, .ed, blockquote.copy, blockquote.said, table.facts, thead th { background: none !important; color: #000 !important; box-shadow: none !important; }
   h2, h2 .no, .ed h3, .masthead h1, a, .muted, .bnote, figcaption, .lim, .eyebrow, dl.panels dt, .meta, .meta b, thead th, td.no, td.note, td.fault, .checked { color: #000 !important; text-shadow: none !important; }
   section { break-inside: auto; border-color: #000; }
 }
+
+/* the tape: scanlines and a slow tracking band, as on the home page but fainter, so long text and tables stay easy to read */
+.tape-fx { position: fixed; inset: 0; pointer-events: none; z-index: 80; }
+.tape-fx::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, rgba(10, 5, 46, .9) 0 1px, transparent 1px 3px); opacity: .11; }
+.tape-fx::after { content: ""; position: absolute; left: 0; right: 0; top: -120px; height: 120px; background: linear-gradient(to bottom, transparent, rgba(236, 235, 245, .04) 40%, rgba(25, 227, 255, .08) 50%, rgba(255, 46, 147, .05) 54%, transparent); animation: track 8s linear infinite; }
+@keyframes track { to { transform: translateY(calc(100vh + 240px)); } }
+@media (prefers-reduced-motion: reduce) { .tape-fx::after { animation: none; display: none; } }
