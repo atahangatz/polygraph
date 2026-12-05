@@ -71,6 +71,7 @@ pre code { background: none; border: 0; padding: 0; font-size: inherit; }
 .meta b { color: var(--yellow); font-weight: 600; }
 .said-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 1fr 1fr; gap: 22px; margin-top: 36px; }
 .said-row .tall { grid-column: 2; grid-row: 1 / span 2; }
+.said-row .wide { grid-column: 1 / -1; }
 .said-row blockquote.said { display: flex; flex-direction: column; margin: 0; font-size: 17px; }
 .said-row blockquote.said p + p { margin-top: auto; padding-top: 16px; }
 .said-note { margin: 14px 0 0; font-size: 15.5px; color: var(--ink-2); }
@@ -248,7 +249,7 @@ footer p { margin: 0; max-width: 46rem; }
   body { font-size: 17px; }
   .loops, .grid, .editions, .said-row { grid-template-columns: minmax(0, 1fr); }
   .said-row { grid-template-rows: none; }
-  .said-row .tall { grid-column: auto; grid-row: auto; }
+  .said-row .tall, .said-row .wide { grid-column: auto; grid-row: auto; }
   .vbar-crumb { display: none; }
   .vbar-tabs { gap: 2px; }
   .vbar-tabs a { padding: 12px 8px; font-size: 12px; letter-spacing: .04em; }
