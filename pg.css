@@ -75,7 +75,6 @@ pre code { background: none; border: 0; padding: 0; font-size: inherit; }
 .said-row blockquote.said { display: flex; flex-direction: column; margin: 0; font-size: 17px; }
 .said-row blockquote.said p + p { margin-top: auto; padding-top: 16px; }
 .said-note { margin: 14px 0 0; font-size: 15.5px; color: var(--ink-2); }
-.trace { display: block; width: min(520px, 100%); height: 40px; margin-top: 34px; }
 .kit { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; }
 .kit .note { flex: 1 1 280px; max-width: 34em; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
 
