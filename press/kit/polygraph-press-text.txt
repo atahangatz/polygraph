@@ -26,8 +26,8 @@ Name:          Polygraph
 What it is:    An add-on (extension) for Blender
 Made by:       Waddle by Duck Initiative
 Release:       Free on Blender Extensions since December 1, 2026. Pro and
-               Studio on December 8, 2026. 2.0 on January 12, 2027, free
-               for everyone who owns 1.x
+               Studio on December 8, 2026. 2.0 on January 12, 2027, free for
+               everyone who owns 1.x
 Runs on:       Blender 4.2 and later, on Windows, macOS and Linux
 Counts for:    glTF (Godot, three.js and other web loaders), Unity, and
                Unreal Engine with Nanite off
@@ -43,6 +43,8 @@ Licence:       GPL-3.0-or-later in every edition, so any edition can be used
                for paid work
 Needs:         Nothing else. No account, no licence key, and it works offline
 Website:       duckinitiative.com/polygraph
+Social:        Instagram, Threads and TikTok as @duckinitiative; X as
+               @duck_initiative; Bluesky as @duckinitiative.com; clips on Vimeo
 Press contact: hello@duckinitiative.com
 
 
@@ -66,6 +68,14 @@ WHAT IT DOES
   JUnit results for CI.
 
 
+THE LOGO
+
+The mark is a cube. Blender counts its default cube as 8 vertices, and a game
+engine loads 24, because every corner splits into three, one for each face
+that meets there. The three dots are that corner. The tape around it is the
+Tape Stock look of the cover.
+
+
 WHO MAKES IT
 
 Waddle is the label Duck Initiative puts its Blender add-ons out under.
@@ -83,23 +93,26 @@ or site.
 
 IN THIS ZIP
 
-images/        the store images, 2400 x 1200 JPG, each with a line of its own
-screenshots/   whole Blender 5.3 windows, 2560 x 1440 PNG, no labels added
-clips/         eleven feature clips, 1280 x 720 MP4 loops (GIFs and the
-               trailer are separate downloads on the press page)
-logos/         the Polygraph logo, stacked logo and mark as SVG and PNG,
-               the app icon, the usage sheet and the studio logo
+images/        the cover and the store images, 2400 x 1200 JPG
+screenshots/   Blender 5.3 captures in the Duck Rewind theme, 2560 x 1440
+               PNG, no labels added
+clips/         the eleven feature loops, 1280 x 720 MP4 (GIFs of each are
+               separate downloads on the press page, to keep this zip small)
+logos/         the Polygraph logo, stacked logo, mark and small mark as SVG
+               and PNG, one-colour versions, the app icon, the Blender
+               Extensions icon, the usage sheet and the studio logo
 
 
 CREDITS AND USE
 
-Most images show Gold by Blender Studio. Please credit it as: Scene: Gold,
-Blender Studio, CC-BY 4.0.
+Every screenshot and clip shows our own harbour demo scene. The film-scale
+image shows Gold by Blender Studio: please credit it as Scene: Gold, Blender
+Studio, CC-BY 4.0.
 
 You're welcome to use the name, the logo, the images, the clips and this text
-to talk about Polygraph in reviews, tutorials, videos and articles. Please
-don't use them as the name or logo of your own product, or in a way that
-suggests we made or endorse something we didn't.
+to talk about Polygraph in reviews, tutorials, videos, thumbnails and
+articles. Please don't use them as the name or logo of your own product, or in
+a way that suggests we made or endorse something we didn't.
 
 Blender is a trademark of the Blender Foundation. Polygraph is not made by or
 affiliated with it.
