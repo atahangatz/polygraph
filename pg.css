@@ -83,6 +83,20 @@ pre code { background: none; border: 0; padding: 0; font-size: inherit; }
 .btn:hover { color: var(--water); background: var(--cyan); transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--magenta); }
 .btn:active { transform: translate(5px, 5px); box-shadow: none; }
 
+/* store links at the top of the guide */
+.store-links { display: flex; flex-wrap: wrap; align-items: center; gap: 22px 32px; margin-top: 30px; padding: 24px 24px 27px; background: var(--sunk); border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--yellow); }
+.store-links h2 { flex: none; margin: 0; font: 900 clamp(24px, 2.4vw, 30px)/1.1 var(--display); letter-spacing: -.02em; text-transform: uppercase; color: var(--yellow); }
+.store-links-actions { display: flex; flex: 1 1 auto; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+.store-links .btn { min-height: 48px; justify-content: center; }
+
+/* desktop: keep the store choices together at the intro's reading width */
+@media (min-width: 761px) {
+  .store-links { display: block; max-width: 52rem; padding: 24px 24px 29px; }
+  .store-links h2 { margin-bottom: 20px; font-size: 24px; }
+  .store-links-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .store-links .btn { min-width: 0; min-height: 52px; padding: 15px 12px; font-size: 14px; }
+}
+
 /* page frame: contents on the left, reading column on the right */
 .wrap { max-width: 1280px; margin: 0 auto; padding: 0 var(--pad) 96px; display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
 .index { position: sticky; top: calc(var(--bar-h) + 20px); max-height: calc(100vh - var(--bar-h) - 40px); overflow-y: auto; margin-top: 56px; padding: 20px 18px 16px; background: var(--sunk); border: 3px solid var(--ink); }
@@ -243,6 +257,8 @@ footer p { margin: 0; max-width: 46rem; }
   html { scroll-padding-top: 16px; }
 }
 @media (max-width: 760px) {
+  .store-links { padding: 22px 20px 25px; }
+  .store-links-actions { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; }
   body { font-size: 17px; }
   .loops, .grid, .editions, .said-row { grid-template-columns: minmax(0, 1fr); }
   .said-row { grid-template-rows: none; }
@@ -275,8 +291,8 @@ footer p { margin: 0; max-width: 46rem; }
   body { background: #fff; color: #000; font-size: 11pt; }
   .vbar, .vbars, .index, .skip, video, .tape-fx, .finder, .copy-btn, .news { display: none !important; }
   .wrap { display: block; padding: 0; }
-  .masthead, footer, .tablewrap, pre, .aside, .ed, blockquote.copy, blockquote.said, table.facts, thead th { background: none !important; color: #000 !important; box-shadow: none !important; }
-  h2, h2 .no, .ed h3, .masthead h1, a, .muted, .bnote, figcaption, .lim, .eyebrow, dl.panels dt, .meta, .meta b, thead th, td.no, td.note, td.fault, .checked { color: #000 !important; text-shadow: none !important; }
+  .masthead, footer, .tablewrap, pre, .aside, .ed, .store-links, blockquote.copy, blockquote.said, table.facts, thead th { background: none !important; color: #000 !important; box-shadow: none !important; }
+  h2, h2 .no, .ed h3, .store-links h2, .masthead h1, a, .muted, .bnote, figcaption, .lim, .eyebrow, dl.panels dt, .meta, .meta b, thead th, td.no, td.note, td.fault, .checked { color: #000 !important; text-shadow: none !important; }
   section { break-inside: auto; border-color: #000; }
 }
 
