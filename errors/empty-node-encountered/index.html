@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>&quot;Empty node encountered&quot; (NODE_EMPTY) in a Blender GLB</title>
+<meta name="description" content="Why the glTF Validator lists an empty node in a GLB from Blender, when it&#x27;s exactly what you want, and how to leave it out when it isn&#x27;t, tested in Blender 4.2 and 5.3.">
+<link rel="canonical" href="https://duckinitiative.com/polygraph/errors/empty-node-encountered/">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#241A40">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Polygraph">
+<meta property="og:title" content="NODE_EMPTY: Empty node encountered in a Blender GLB">
+<meta property="og:description" content="Why the glTF Validator lists an empty node in a GLB from Blender, when it&#x27;s exactly what you want, and how to leave it out when it isn&#x27;t, tested in Blender 4.2 and 5.3.">
+<meta property="og:url" content="https://duckinitiative.com/polygraph/errors/empty-node-encountered/">
+<meta property="og:image" content="https://duckinitiative.com/polygraph/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Polygraph: a yellow cube outline trailing yellow, red and purple stripes on black, with the line “Real polycounts and scene budgets”">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark">
+<link rel="preload" href="../../fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/plex-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../pg.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://duckinitiative.com/polygraph/errors/empty-node-encountered/#page","url":"https://duckinitiative.com/polygraph/errors/empty-node-encountered/","name":"Empty node encountered (NODE_EMPTY)","description":"Why the glTF Validator lists an empty node in a GLB from Blender, when it's exactly what you want, and how to leave it out when it isn't, tested in Blender 4.2 and 5.3.","isPartOf":{"@id":"https://duckinitiative.com/#site"},"publisher":{"@id":"https://duckinitiative.com/#org"},"about":{"@id":"https://duckinitiative.com/polygraph/#software"},"inLanguage":"en","@type":"TechArticle","headline":"Empty node encountered","author":{"@id":"https://duckinitiative.com/#org"},"image":"https://duckinitiative.com/polygraph/og.png","datePublished":"2026-12-10","dateModified":"2026-12-10"},{"@type":"Organization","@id":"https://duckinitiative.com/#org","name":"Duck Initiative","url":"https://duckinitiative.com/","logo":{"@type":"ImageObject","url":"https://duckinitiative.com/img/duck-512.png","width":512,"height":512},"description":"A small studio making add-ons for Blender. Its add-ons are sold under the label Waddle by Duck Initiative.","email":"hello@duckinitiative.com","brand":{"@type":"Brand","@id":"https://duckinitiative.com/#waddle","name":"Waddle by Duck Initiative","url":"https://duckinitiative.com/waddle.html"},"contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@duckinitiative.com","availableLanguage":"en"},{"@type":"ContactPoint","contactType":"press","email":"hello@duckinitiative.com","availableLanguage":"en"}],"sameAs":["https://waddlebyduck.gumroad.com/","https://superhivemarket.com/creators/waddlebyduck","https://vimeo.com/duckinitiative","https://waddlebyduck.itch.io/","https://www.cgtrader.com/designers/waddlebyduck","https://www.instagram.com/duckinitiative/","https://www.threads.com/@duckinitiative","https://www.tiktok.com/@duckinitiative","https://x.com/duck_initiative","https://bsky.app/profile/duckinitiative.com"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Duck Initiative","item":"https://duckinitiative.com/"},{"@type":"ListItem","position":2,"name":"Waddle","item":"https://duckinitiative.com/waddle.html"},{"@type":"ListItem","position":3,"name":"Blender add-ons","item":"https://duckinitiative.com/addons.html"},{"@type":"ListItem","position":4,"name":"Polygraph","item":"https://duckinitiative.com/polygraph/"},{"@type":"ListItem","position":5,"name":"Error library","item":"https://duckinitiative.com/polygraph/errors/"},{"@type":"ListItem","position":6,"name":"Empty node encountered (NODE_EMPTY)","item":"https://duckinitiative.com/polygraph/errors/empty-node-encountered/"}]}]}</script>
+<script data-goatcounter="https://duckinitiative.goatcounter.com/count" async src="/assets/js/count.js"></script>
+<script defer src="/assets/js/clicks.js"></script>
+<style>pre.msg code{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="vbar">
+<a class="vbar-home" href="../../../" aria-label="Duck Initiative"><img src="../../press/thumbs/duck-initiative-logo.jpg" alt="" width="36" height="36" decoding="async"><span>Duck Initiative</span></a>
+<nav class="vbar-crumb" aria-label="Where this page sits"><a href="../../../waddle.html">Waddle</a><span aria-hidden="true">›</span><a href="../../../addons.html">Add-ons</a><span aria-hidden="true">›</span><b>Polygraph</b></nav>
+<nav class="vbar-tabs" aria-label="Polygraph pages"><a href="../../">Guide</a><a href="../../#editions">Editions</a><a href="../../license/">Licence</a><a href="../../refunds/">Refunds</a><a href="../../press/">Press</a></nav>
+</header>
+<div class="vbars" aria-hidden="true"><i style="background:#ECEBF5"></i><i style="background:#FFE600"></i><i style="background:#19E3FF"></i><i style="background:#2BF0A0"></i><i style="background:#FF2E93"></i><i style="background:#E63F0A"></i><i style="background:#2B3BFF"></i></div>
+<div class="masthead"><div class="in">
+<a class="home" href="../../" aria-label="Polygraph Guide"><svg class="logo" role="img" aria-label="Polygraph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2172.06 666.50"><title>Polygraph</title><g transform="translate(0.000 0.000) scale(1.00000) translate(-1121.250 -6.250)"><clipPath id="pg-logo-wrap"><polygon points="870.24,357.82 2174.00,-394.90 2174.00,1110.55"/></clipPath><g clip-path="url(#pg-logo-wrap)"><polygon points="1159.39,755.70 1591.89,506.00 1591.89,216.00 1059.39,-91.44 1059.39,-131.90 1626.93,195.77 1626.93,499.63 1159.39,769.56" fill="#FFD400"/><polygon points="1159.39,769.56 1626.93,499.63 1626.93,195.77 1059.39,-131.90 1059.39,-183.90 1671.96,169.77 1671.96,499.03 1159.39,794.96" fill="#E63F0A"/><polygon points="1159.39,794.96 1671.96,499.03 1671.96,169.77 1059.39,-183.90 1059.39,-235.90 1717.00,143.77 1717.00,498.43 1159.39,820.37" fill="#7B2FE0"/></g><g transform="translate(1359.390 361.000) scale(0.98495) translate(-1359.390 -361.000)"><polygon points="1359.39,81.77 1591.89,216.00 1591.89,506.00 1359.39,640.23 1126.89,506.00 1126.89,216.00" fill="none" stroke="#FFD400" stroke-width="18.275" stroke-linejoin="miter" stroke-miterlimit="8"/><path d="M1126.89 216.00 L1359.39 350.23 L1591.89 216.00 M1359.39 350.23 L1359.39 640.23" fill="none" stroke="#FFD400" stroke-width="18.275" stroke-linejoin="miter" stroke-linecap="butt"/><circle cx="1359.39" cy="295.41" r="24.37" fill="#F6DEAE"/><circle cx="1311.91" cy="377.65" r="24.37" fill="#F6DEAE"/><circle cx="1406.87" cy="377.65" r="24.37" fill="#F6DEAE"/></g></g><path d="M729.05 466.55 L729.05 199.95 L850.00 199.95 Q875.19 199.95 891.86 211.13 Q908.54 222.31 916.75 242.46 Q924.97 262.61 924.97 289.60 Q924.97 317.36 916.31 338.21 Q907.65 359.05 890.85 370.79 Q874.05 382.53 849.25 382.53 L805.16 382.53 L805.16 466.55 L729.05 466.55 Z M805.16 323.15 L829.61 323.15 Q839.91 323.15 844.05 314.30 Q848.20 305.44 848.20 291.38 Q848.20 281.83 846.55 274.82 Q844.90 267.81 840.77 263.95 Q836.65 260.10 829.61 260.10 L805.16 260.10 L805.16 323.15 Z M1004.28 471.20 Q975.17 471.20 955.18 459.63 Q935.18 448.06 924.85 424.36 Q914.53 400.65 914.53 364.25 Q914.53 327.71 924.85 304.07 Q935.18 280.44 955.18 268.87 Q975.17 257.30 1004.28 257.30 Q1033.39 257.30 1053.45 268.87 Q1073.52 280.44 1083.97 304.07 Q1094.42 327.71 1094.42 364.25 Q1094.42 400.65 1083.97 424.36 Q1073.52 448.06 1053.45 459.63 Q1033.39 471.20 1004.28 471.20 Z M1004.28 419.39 Q1012.07 419.39 1016.71 415.91 Q1021.35 412.44 1023.34 404.38 Q1025.33 396.32 1025.33 383.01 L1025.33 345.87 Q1025.33 332.31 1023.34 324.31 Q1021.35 316.31 1016.71 312.71 Q1012.07 309.11 1004.28 309.11 Q996.74 309.11 992.17 312.71 Q987.60 316.31 985.61 324.31 Q983.61 332.31 983.61 345.87 L983.61 383.01 Q983.61 396.32 985.61 404.38 Q987.60 412.44 992.17 415.91 Q996.74 419.39 1004.28 419.39 Z M1101.64 466.55 L1101.64 185.61 L1169.47 185.61 L1169.47 466.55 L1101.64 466.55 Z M1222.48 547.93 Q1209.78 547.93 1198.16 545.67 Q1186.53 543.41 1180.67 540.95 L1180.67 494.84 L1206.91 494.84 Q1214.70 494.84 1218.86 490.68 Q1223.02 486.52 1224.79 480.06 Q1226.57 473.59 1227.35 466.55 L1168.30 261.95 L1240.18 261.95 L1254.68 349.89 Q1255.86 356.21 1257.20 364.14 Q1258.53 372.07 1259.93 379.51 Q1261.33 386.95 1262.01 392.44 L1265.23 392.44 Q1266.03 388.77 1266.89 383.81 Q1267.76 378.84 1268.69 372.91 Q1269.63 366.99 1270.69 361.15 Q1271.74 355.32 1272.41 350.03 L1286.22 261.95 L1353.13 261.95 L1298.60 470.38 Q1293.63 489.12 1287.42 503.57 Q1281.21 518.02 1272.52 527.96 Q1263.84 537.90 1251.64 542.91 Q1239.43 547.93 1222.48 547.93 Z M1386.07 547.93 Q1370.36 547.93 1358.29 540.96 Q1346.23 534.00 1339.50 522.19 Q1332.78 510.38 1332.78 496.43 Q1332.78 482.05 1340.90 470.41 Q1349.03 458.78 1361.56 452.21 Q1352.26 445.88 1347.09 436.83 Q1341.92 427.78 1341.92 416.93 Q1341.92 403.94 1350.59 392.36 Q1359.26 380.78 1375.53 375.90 Q1363.34 366.23 1355.60 353.77 Q1347.87 341.30 1347.87 325.32 Q1347.87 301.75 1358.31 286.79 Q1368.76 271.82 1387.40 264.56 Q1406.03 257.30 1430.19 257.30 Q1438.55 257.30 1445.12 258.01 Q1451.68 258.71 1457.38 260.13 Q1466.90 252.67 1471.99 243.35 Q1477.07 234.03 1477.82 223.59 L1529.33 223.59 Q1529.33 242.01 1524.34 252.48 Q1519.35 262.95 1510.70 268.66 Q1502.05 274.37 1491.59 278.50 Q1501.32 287.02 1506.58 298.71 Q1511.85 310.39 1511.85 324.18 Q1511.85 345.54 1502.72 360.57 Q1493.59 375.60 1477.79 383.58 Q1461.98 391.56 1441.88 391.56 L1421.21 391.56 Q1411.80 391.56 1406.93 394.28 Q1402.06 397.01 1402.06 403.05 Q1402.06 408.34 1406.53 411.20 Q1411.00 414.06 1420.20 414.06 L1469.64 414.06 Q1500.02 414.06 1514.67 432.09 Q1529.33 450.12 1529.33 477.03 Q1529.33 496.73 1520.45 512.80 Q1511.58 528.87 1495.27 538.40 Q1478.96 547.93 1456.60 547.93 L1386.07 547.93 Z M1415.38 504.91 L1444.97 504.91 Q1450.54 504.91 1454.81 502.59 Q1459.08 500.26 1461.67 495.81 Q1464.26 491.35 1464.26 485.54 Q1464.26 476.62 1458.63 471.59 Q1453.00 466.55 1444.97 466.55 L1415.38 466.55 Q1407.61 466.55 1402.04 471.39 Q1396.48 476.24 1396.48 485.15 Q1396.48 494.06 1402.04 499.49 Q1407.61 504.91 1415.38 504.91 Z M1429.91 351.26 Q1438.46 351.26 1442.46 345.18 Q1446.46 339.11 1446.46 324.43 Q1446.46 309.75 1442.46 303.67 Q1438.46 297.60 1429.91 297.60 Q1421.92 297.60 1417.65 303.67 Q1413.39 309.75 1413.39 324.43 Q1413.39 333.96 1415.13 340.02 Q1416.86 346.08 1420.56 348.67 Q1424.26 351.26 1429.91 351.26 Z M1525.57 466.55 L1525.57 261.95 L1582.71 261.95 L1586.74 290.44 L1588.70 290.44 Q1592.24 280.32 1597.80 272.81 Q1603.36 265.30 1610.94 261.23 Q1618.51 257.16 1627.63 257.16 Q1632.37 257.16 1636.94 258.09 Q1641.51 259.01 1644.72 260.56 L1644.72 326.27 L1622.68 326.27 Q1613.29 326.27 1607.46 329.57 Q1601.63 332.86 1598.65 339.26 Q1595.68 345.65 1594.54 354.76 Q1593.40 363.86 1593.40 375.49 L1593.40 466.55 L1525.57 466.55 Z M1686.99 471.20 Q1673.86 471.20 1663.57 467.79 Q1653.28 464.38 1645.98 457.35 Q1638.67 450.32 1634.82 439.40 Q1630.97 428.48 1630.97 413.85 Q1630.97 395.00 1637.70 381.29 Q1644.44 367.58 1657.76 358.83 Q1671.08 350.07 1690.59 345.91 Q1710.10 341.75 1735.78 341.75 L1735.78 326.41 Q1735.78 320.14 1733.85 316.17 Q1731.91 312.19 1728.33 310.10 Q1724.76 308.02 1719.24 308.02 Q1714.41 308.02 1710.45 309.69 Q1706.48 311.37 1704.28 314.74 Q1702.08 318.12 1702.08 323.08 L1702.08 326.14 L1637.67 326.14 Q1637.28 324.59 1637.28 323.30 Q1637.28 322.01 1637.28 320.46 Q1637.28 300.97 1646.86 286.83 Q1656.43 272.69 1675.24 264.99 Q1694.06 257.30 1721.66 257.30 Q1742.92 257.30 1761.68 262.75 Q1780.44 268.19 1792.03 282.10 Q1803.62 296.00 1803.62 321.19 L1803.62 406.53 Q1803.62 411.98 1806.34 415.69 Q1809.06 419.39 1815.26 419.39 L1823.44 419.39 L1823.44 463.45 Q1816.79 466.92 1807.01 469.06 Q1797.23 471.20 1786.15 471.20 Q1774.17 471.20 1765.05 468.23 Q1755.93 465.25 1750.27 459.94 Q1744.61 454.63 1742.65 447.13 L1740.69 447.13 Q1735.56 453.74 1728.29 459.18 Q1721.02 464.61 1710.97 467.91 Q1700.92 471.20 1686.99 471.20 Z M1715.62 420.89 Q1720.47 420.89 1724.24 418.89 Q1728.02 416.88 1730.56 413.58 Q1733.10 410.27 1734.44 405.79 Q1735.78 401.31 1735.78 396.37 L1735.78 377.43 Q1721.45 377.43 1713.70 380.79 Q1705.96 384.15 1703.01 389.84 Q1700.06 395.52 1700.06 402.77 Q1700.06 408.77 1702.05 412.90 Q1704.04 417.04 1707.54 418.97 Q1711.04 420.89 1715.62 420.89 Z M1821.37 542.89 L1821.37 261.95 L1877.37 261.95 L1881.95 287.00 L1884.16 287.00 Q1891.50 273.05 1903.12 265.18 Q1914.75 257.30 1933.00 257.30 Q1955.11 257.30 1969.09 269.50 Q1983.08 281.69 1989.71 306.02 Q1996.34 330.36 1996.34 366.39 Q1996.34 402.04 1989.83 425.30 Q1983.33 448.57 1969.85 459.88 Q1956.37 471.20 1935.26 471.20 Q1924.41 471.20 1916.02 468.00 Q1907.64 464.79 1901.62 458.94 Q1895.60 453.08 1891.66 445.19 L1889.45 445.19 L1889.45 542.89 L1821.37 542.89 Z M1907.97 411.98 Q1914.97 411.98 1919.20 408.32 Q1923.42 404.66 1925.34 397.38 Q1927.25 390.10 1927.25 379.09 L1927.25 346.51 Q1927.25 335.25 1925.34 328.10 Q1923.42 320.94 1919.20 317.35 Q1914.97 313.76 1907.97 313.76 Q1900.73 313.76 1896.56 317.69 Q1892.39 321.62 1890.66 329.12 Q1888.93 336.62 1888.93 347.88 L1888.93 377.72 Q1888.93 386.14 1889.86 392.45 Q1890.79 398.76 1892.98 403.14 Q1895.17 407.51 1898.87 409.75 Q1902.57 411.98 1907.97 411.98 Z M2003.36 466.55 L2003.36 185.61 L2071.19 185.61 L2071.19 281.26 L2073.15 281.26 Q2078.23 273.48 2085.29 268.24 Q2092.36 263.00 2101.35 260.15 Q2110.34 257.30 2120.83 257.30 Q2139.72 257.30 2150.90 264.78 Q2162.08 272.25 2167.07 285.92 Q2172.06 299.58 2172.06 318.97 L2172.06 466.55 L2104.23 466.55 L2104.23 335.30 Q2104.23 330.97 2103.36 327.49 Q2102.50 324.02 2100.65 321.52 Q2098.80 319.03 2096.09 317.65 Q2093.38 316.27 2089.55 316.27 Q2082.88 316.27 2078.84 320.73 Q2074.81 325.18 2073.00 332.35 Q2071.19 339.52 2071.19 348.43 L2071.19 466.55 L2003.36 466.55 Z" fill="#F7D498"/></svg>
+</a>
+<div class="eyebrow">Error library · glTF Validator</div>
+<h1>Empty node encountered</h1>
+<p class="lede">The glTF Validator notes this for a node with nothing attached: no mesh, no camera, no light and no children. In files from Blender it's an Empty with no children, or a mesh the exporter had to leave out. Often that's on purpose. Here's how to tell, and how to leave it out when it isn't, tested in Blender 4.2 LTS and 5.3.</p>
+<div class="meta"><span>Updated <b>December 10, 2026</b></span><span>Checked in Blender 4.2 LTS and 5.3, glTF Validator 2.0</span><span>About 3 minutes</span></div>
+<div class="kit"><a class="btn" href="../">All errors</a><span class="note">Each page starts with the exact message and ends with a fix tested in Blender 4.2 LTS and the current release.</span></div>
+</div></div>
+<div class="wrap">
+<nav class="index" aria-label="Contents"><div class="eyebrow">Contents</div><ol><li><a href="#message">The exact message</a></li><li><a href="#means">What it means</a></li><li><a href="#fix">Leave it out</a></li><li><a href="#script">In a script</a></li><li><a href="#related">Related errors</a></li></ol></nav>
+<main id="main">
+<section id="message"><h2><span class="no" aria-hidden="true">01</span>The exact message</h2>
+
+<p class="msg-where">In the validator's report, as information rather than a warning, with the code <code>NODE_EMPTY</code>. The Khronos validator page shows it, and so do viewers that run the validator on every file:</p>
+<pre class="msg" tabindex="0"><code>Empty node encountered.</code></pre>
+<p class="msg-where">The same entry in the validator's JSON report. The pointer is the node's index in the file:</p>
+<pre class="msg" tabindex="0"><code>{
+  &quot;code&quot;: &quot;NODE_EMPTY&quot;,
+  &quot;message&quot;: &quot;Empty node encountered.&quot;,
+  &quot;severity&quot;: 2,
+  &quot;pointer&quot;: &quot;/nodes/1&quot;
+}</code></pre>
+<p>Severity 2 is information, a step below a warning. The file is valid. To find the object, open the .gltf (or a GLB in a viewer) and look at the node's name: Blender writes each object's name into its node.</p>
+
+</section><section id="means"><h2><span class="no" aria-hidden="true">02</span>What it means</h2>
+
+<p>Every Blender object becomes a node in a glTF file. A node usually carries something, a mesh, a camera or a light, or it holds other nodes. One that does neither is "empty", and the validator lists it.</p>
+<p>What gave the note in our tests, in Blender 4.2 and 5.3 alike:</p>
+<ul class="short">
+<li><b>An Empty with no children</b>, ours named Spawn_point, next to a crate: yes.</li>
+<li><b>An Empty used as a parent</b>, with the crate under it: no. It holds a child, so it isn't empty.</li>
+<li><b>A mesh with no faces</b>, only loose edges or points: yes. The exporter leaves the mesh out and keeps the object (see the related error below).</li>
+</ul>
+<p>Leave it if you meant it. Empties are how a spawn point, a socket or an attachment point reaches the engine, and engines read the node's name and position. The note is only a reminder that the node carries nothing else.</p>
+
+</section><section id="fix"><h2><span class="no" aria-hidden="true">03</span>Leave it out</h2>
+
+<p>When the empty node is a leftover, a helper you only needed in Blender:</p>
+<ol class="steps">
+<li>Select the object and hide it in the viewport with <b>H</b>.</li>
+<li>In the glTF export window, open <b>Include</b> and tick <b>Visible Objects</b>.</li>
+</ol>
+<p>In our test the file held only the crate and the validator had nothing to note. Deleting the Empty works too, for good. For a mesh with no faces, the related page below shows how to export its edges or points instead.</p>
+
+</section><section id="script"><h2><span class="no" aria-hidden="true">04</span>In a script</h2>
+
+<p>The fix is the exporter's <code>use_visible</code> option, with the helper hidden first:</p>
+<pre class="code" tabindex="0"><code>bpy.data.objects["Spawn_point"].hide_set(True)
+bpy.ops.export_scene.gltf(filepath="scene.glb", use_visible=True)</code></pre>
+<p>To list the Empties that would go out with no children:</p>
+<pre class="code" tabindex="0"><code>[ob.name for ob in bpy.context.scene.objects if ob.type == 'EMPTY' and not ob.children]</code></pre>
+
+</section><section id="related"><h2><span class="no" aria-hidden="true">05</span>Related errors</h2>
+
+<ul class="short"><li><a href="../mesh-has-no-primitives-and-will-be-omitted/">Mesh 'X' has no primitives and will be omitted</a> <span class="muted">Blender glTF exporter</span></li><li><a href="../this-object-may-be-unused/">This object may be unused (UNUSED_OBJECT)</a> <span class="muted">glTF Validator</span></li><li><a href="../node-with-a-skinned-mesh-is-not-root/">Node with a skinned mesh is not root</a> <span class="muted">glTF Validator</span></li><li><a href="../">Every error in the library</a></li></ul>
+
+</section>
+</main>
+</div>
+<footer><div class="in"><nav class="links" aria-label="Site"><a href="../../">Guide</a><a href="../../license/">Licence</a><a href="../../refunds/">Refunds</a><a href="../../press/">Press</a><a href="mailto:support@duckinitiative.com">support@duckinitiative.com</a></nav>
+<p>Polygraph is made by Waddle by Duck Initiative. Blender is a trademark of the Blender Foundation; Polygraph is not made by or affiliated with it.</p>
+<nav class="links site" aria-label="Duck Initiative"><a href="../../../index.html">Duck Initiative</a><a href="../../../waddle.html">Waddle, the shop</a><a href="../../../addons.html">All add-ons</a></nav>
+<nav class="links site" aria-label="Follow Duck Initiative"><a href="https://www.instagram.com/duckinitiative/">Instagram</a><a href="https://www.threads.com/@duckinitiative">Threads</a><a href="https://www.tiktok.com/@duckinitiative">TikTok</a><a href="https://x.com/duck_initiative">X</a><a href="https://bsky.app/profile/duckinitiative.com">Bluesky</a><a href="https://vimeo.com/duckinitiative">Vimeo</a></nav>
+</div></footer>
+<script src="../../pg.js"></script>
+</body>
+</html>
