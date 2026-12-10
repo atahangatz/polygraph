@@ -36,6 +36,10 @@ kbd { background: var(--ink); color: var(--water); font-weight: 600; padding: 1p
 pre { margin: 24px 0; padding: 20px 22px; background: var(--deck); border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--blue); overflow-x: auto; font-size: 15px; line-height: 1.6; tab-size: 2; }
 pre code { background: none; border: 0; padding: 0; font-size: inherit; }
 .muted { color: var(--ink-2); }
+#changes .builds { display: flex; flex-wrap: wrap; gap: 6px; margin: 40px 0 -30px; }
+#changes .builds + h3 { margin-top: 38px !important; }
+.build { display: inline-block; padding: 4px 8px; font: 600 12px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mint); border: 2px solid var(--mint); }
+.build.pro { color: var(--yellow); border-color: var(--yellow); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* skip link, site bar and colour bars */

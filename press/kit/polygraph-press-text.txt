@@ -26,7 +26,7 @@ Name:          Polygraph
 What it is:    An add-on (extension) for Blender
 Made by:       Waddle by Duck Initiative
 Release:       Free on Blender Extensions since December 1, 2026. Pro and
-               Studio on December 8, 2026. 2.0 on January 12, 2027, free for
+               Studio since December 8, 2026. 2.0 on January 12, 2027, free for
                everyone who owns 1.x
 Runs on:       Blender 4.2 and later, on Windows, macOS and Linux
 Counts for:    glTF (Godot, three.js and other web loaders), Unity, and
