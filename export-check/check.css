@@ -1,0 +1,39 @@
+/* The export check: the drop zone and the results, on top of pg.css. */
+.drop { position: relative; max-width: 40rem; margin: 8px 0 18px; padding: 34px 26px 30px; text-align: center; background: var(--sunk); border: 3px dashed var(--ink); box-shadow: 8px 8px 0 var(--cyan); }
+.drop p { margin: 0 0 10px; }
+.drop .first { font: 600 19px/1.4 var(--sans); }
+.drop .btn { margin-top: 14px; }
+.drop.over { background: var(--raise); border-style: solid; border-color: var(--yellow); }
+.drop.busy { opacity: .75; }
+.drop input[type="file"]:focus-visible + label { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.status { min-height: 1.65em; max-width: 40rem; font: 500 15px/1.5 var(--mono); color: var(--mint); }
+
+#results { margin-top: 26px; }
+#results > .file + .file { margin-top: 54px; }
+#results h2 { overflow-wrap: anywhere; }
+#results .total { max-width: 40rem; color: var(--ink-2); }
+#results > .aside { max-width: 40rem; }
+#results > .aside::before { content: "COULDN'T CHECK"; }
+
+.mesh { margin: 30px 0 40px; }
+.mesh h3 { margin: 0 0 6px; overflow-wrap: anywhere; }
+.mesh .facts { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; color: var(--ink-2); font-size: 16px; }
+.mesh .facts b { color: var(--ink); }
+.mesh .tablewrap { margin: 16px 0 14px; }
+.mesh th[scope="row"] { white-space: nowrap; font-weight: 600; }
+.mesh td.n { font: 600 20px/1.3 var(--mono); color: var(--yellow); white-space: nowrap; }
+.mesh td.n .also { display: block; margin-top: 4px; font: 400 13px/1.4 var(--mono); color: var(--ink-2); white-space: normal; }
+.mesh td.why { font-size: 15px; color: var(--ink-2); }
+.mesh .notes { margin: 0; font-size: 16px; }
+.mesh > p.muted { margin: 0 0 8px; font-size: 16px; }
+
+/* On a phone each target becomes a short card: name, count, then what adds it. */
+@media (max-width: 600px) {
+  .mesh table, .mesh tbody, .mesh tr, .mesh th[scope="row"], .mesh td { display: block; width: auto; }
+  .mesh thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .mesh tr { padding: 14px 16px 12px; border-bottom: 1px solid var(--edge); }
+  .mesh tr:last-child { border-bottom: 0; }
+  .mesh th[scope="row"], .mesh td { padding: 0; border: 0; }
+  .mesh td.n { margin: 2px 0 6px; }
+  .drop { padding: 26px 16px 24px; }
+}
