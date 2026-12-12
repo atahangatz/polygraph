@@ -31,8 +31,9 @@ Release:       Free on Blender Extensions since December 1, 2026. Pro and
 Runs on:       Blender 4.2 and later, on Windows, macOS and Linux
 Counts for:    glTF (Godot, three.js and other web loaders), Unity, and
                Unreal Engine with Nanite off
-Editions:      Free; Pro for one person, $19; Studio for a team of five,
-               $249, or ten, $494. On January 12, 2027, Pro goes to $25, and
+Editions:      Free; Pro for one person, $19 (launch week: $9.50 until
+               December 17, 2026); Studio for a team of five, $249, or
+               ten, $494. On January 12, 2027, Pro goes to $25, and
                Studio to $329 for five or $574 for ten
 Where:         Free on extensions.blender.org and Gumroad. Pro and Studio on
                Gumroad and Superhive
